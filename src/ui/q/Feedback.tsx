@@ -13,7 +13,9 @@ interface Props {
 export function Feedback({ correct, answer, explain, page, points, last, onNext }: Props) {
   const btn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    btn.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    btn.current?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    btn.current?.focus({ preventScroll: true });
   }, []);
   return (
     <section className={'feedback ' + (correct ? 'is-ok' : 'is-bad')} aria-live="polite">

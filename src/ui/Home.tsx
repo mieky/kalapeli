@@ -7,6 +7,7 @@ import type { GameState } from '../engine/storage';
 interface Props {
   state: GameState;
   counts: Record<string, number>;
+  mastered: Record<string, number>;
   total: number;
   mistakeCount: number;
   onMix: (n: number) => void;
@@ -16,7 +17,7 @@ interface Props {
   onReset: () => void;
 }
 
-export function Home({ state, counts, total, mistakeCount, onMix, onTopic, onMistakes, onCredits, onReset }: Props) {
+export function Home({ state, counts, mastered, total, mistakeCount, onMix, onTopic, onMistakes, onCredits, onReset }: Props) {
   const [sound, setSound] = useState(soundEnabled);
   const toggleSound = () => {
     const on = !sound;
@@ -44,13 +45,14 @@ export function Home({ state, counts, total, mistakeCount, onMix, onTopic, onMis
         {topics.map(t => {
           const n = counts[t.id] ?? 0;
           const s = state.stats[t.id];
-          const pct = s.seen > 0 ? Math.round((s.correct / s.seen) * 100) : 0;
+          // Osaaminen: osuus aiheen kysymyksistä, joihin viimeisin vastaus oli oikein (Leitner-lokero ≥ 2).
+          const pct = n > 0 ? Math.round(((mastered[t.id] ?? 0) / n) * 100) : 0;
           return (
             <button key={t.id} className="card topic" disabled={n === 0} onClick={() => onTopic(t.id)}>
               <span className="topic-emoji" aria-hidden>{t.emoji}</span>
               <span className="topic-main">
                 <span className="topic-title">{t.title}</span>
-                <span className="muted">{t.pages}{n === 0 ? ' · tulossa' : ''}</span>
+                <span className="muted">{t.pages}{n === 0 ? ' · tulossa' : ` · osattu ${mastered[t.id] ?? 0}/${n}`}</span>
                 {n > 0 ? (
                   <span className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Osaaminen">
                     <span className="bar-fill" style={{ width: `${pct}%` }} />
@@ -63,7 +65,7 @@ export function Home({ state, counts, total, mistakeCount, onMix, onTopic, onMis
         })}
       </div>
       <footer className="footer-links">
-        <button className="link" onClick={toggleSound} aria-pressed={sound}>{sound ? '🔊 Äänet päällä' : '🔇 Äänet pois'}</button>
+        <button className="link" onClick={toggleSound} aria-pressed={sound}>{sound ? '🔊' : '🔇'} Äänet</button>
         <button className="link" onClick={onCredits}>Kuvien tekijät</button>
         <button className="link" onClick={onReset}>Nollaa edistyminen</button>
       </footer>

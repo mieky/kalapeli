@@ -5,14 +5,14 @@ import { DiagramView, type Mark } from '../DiagramView';
 
 type Q = Extract<GeneratedQuestion, { type: 'diagramTap' }>;
 
-export function DiagramTap({ q, onAnswer, revealWrong = true }: { q: Q; onAnswer: (correct: boolean, detail?: unknown) => void; revealWrong?: boolean }) {
+export function DiagramTap({ q, onAnswer, revealWrong = true }: { q: Q; onAnswer: (correct: boolean) => void; revealWrong?: boolean }) {
   const [tapped, setTapped] = useState<string | null>(null);
   const part = diagrams.find(d => d.id === q.diagramId)?.parts.find(p => p.id === q.partId);
   const name = part?.name ?? q.partId;
   const tap = (id: string) => {
     if (tapped !== null) return;
     setTapped(id);
-    onAnswer(id === q.partId, id);
+    onAnswer(id === q.partId);
   };
   const tappedPart = tapped ? diagrams.find(d => d.id === q.diagramId)?.parts.find(p => p.id === tapped) : undefined;
   const tappedName = tappedPart?.name ?? tapped ?? '';

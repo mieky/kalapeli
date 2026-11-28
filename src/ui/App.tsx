@@ -34,12 +34,18 @@ export function App() {
     return c;
   }, [all]);
 
+  const mastered = useMemo(() => {
+    const m: Record<string, number> = {};
+    for (const q of all) if ((game.boxes[q.id] ?? 0) >= 2) m[q.topic] = (m[q.topic] ?? 0) + 1;
+    return m;
+  }, [all, game]);
+
   const start = (k: Kind) => {
     const picked =
       k.type === 'mistakes' ? pickMistakesRound(all, game)
       : k.type === 'topic' ? pickForRound(all, game, 12, [k.topic])
       : pickForRound(all, game, k.n);
-    if (picked.length === 0) return;
+    if (picked.length === 0) { setScreen('home'); return; } // esim. kaikki virheet jo kerrattu
     setKind(k);
     setSession(startSession(freshRound(picked)));
     setNewRecord(false);
@@ -86,6 +92,7 @@ export function App() {
         <Home
           state={game}
           counts={counts}
+          mastered={mastered}
           total={all.length}
           mistakeCount={mistakes(all, game).length}
           onMix={n => start({ type: 'mix', n })}

@@ -6,7 +6,6 @@ import { questions as evo } from '../src/data/q_evoluutio';
 import { questions as kas } from '../src/data/q_kasvit';
 import { questions as kal } from '../src/data/q_kalat';
 import { fish } from '../src/data/fish';
-import { credits } from '../src/data/credits';
 import { topicPageRange } from '../src/data/topics';
 import type { StaticQuestion } from '../src/types';
 
@@ -51,12 +50,11 @@ describe('staattiset kysymykset', () => {
 
 describe('kalalajit', () => {
   it('kuvat löytyvät ja niillä on tekijätiedot', () => {
-    const creditSrcs = new Set(credits.map((c) => c.src));
     for (const f of fish) {
       expect(f.images.length, f.id).toBeGreaterThanOrEqual(2);
       for (const img of f.images) {
         expect(existsSync(pub(img.src)), img.src).toBe(true);
-        expect(creditSrcs.has(img.src), img.src).toBe(true);
+        expect(img.credit && img.license && img.sourceUrl, img.src).toBeTruthy();
       }
     }
   });

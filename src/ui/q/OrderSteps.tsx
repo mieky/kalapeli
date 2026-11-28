@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { OrderQuestion } from '../../types';
 import { shuffle } from '../../engine/shuffle';
 
-interface Props { q: OrderQuestion; onAnswer: (correct: boolean, detail?: unknown) => void }
+interface Props { q: OrderQuestion; onAnswer: (correct: boolean) => void }
 
 export function OrderSteps({ q, onAnswer }: Props) {
   const shown = useMemo(() => shuffle(q.steps.map((_, i) => i)), [q]);
@@ -15,7 +15,7 @@ export function OrderSteps({ q, onAnswer }: Props) {
   };
   const check = () => {
     setChecked(true);
-    onAnswer(picked.every((s, pos) => s === pos), picked);
+    onAnswer(picked.every((s, pos) => s === pos));
   };
 
   if (checked) {

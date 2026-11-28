@@ -6,7 +6,7 @@ interface Props {
   /** choices[0] on oikea */
   choices: string[];
   top?: ReactNode;
-  onAnswer: (correct: boolean, detail?: unknown) => void;
+  onAnswer: (correct: boolean) => void;
 }
 
 export function MultipleChoice({ prompt, choices, top, onAnswer }: Props) {
@@ -16,7 +16,7 @@ export function MultipleChoice({ prompt, choices, top, onAnswer }: Props) {
   const pick = (c: string) => {
     if (picked !== null) return;
     setPicked(c);
-    onAnswer(c === correct, c);
+    onAnswer(c === correct);
   };
   return (
     <div className="question">

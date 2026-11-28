@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { MatchQuestion } from '../../types';
 import { sample, shuffle } from '../../engine/shuffle';
 
-interface Props { q: MatchQuestion; onAnswer: (correct: boolean, detail?: unknown) => void }
+interface Props { q: MatchQuestion; onAnswer: (correct: boolean) => void }
 
 export function MatchPairs({ q, onAnswer }: Props) {
   const { pairs, left, right } = useMemo(() => {
@@ -26,7 +26,7 @@ export function MatchPairs({ q, onAnswer }: Props) {
       const next = [...matched, j];
       setMatched(next);
       setSelected(null);
-      if (next.length === pairs.length) onAnswer(mistakes <= 1, { mistakes });
+      if (next.length === pairs.length) onAnswer(mistakes <= 1);
     } else {
       setMistakes(m => m + 1);
       setFlash({ l: selected, r: j });

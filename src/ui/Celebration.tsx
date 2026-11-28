@@ -43,10 +43,12 @@ export function Confetti({ burstKey }: { burstKey: number }) {
     resize();
     window.addEventListener('resize', resize);
 
+    pieces.current = [];
     const w = window.innerWidth, h = window.innerHeight;
-    const burst = (x: number, y: number, n: number, spread: number) => {
+    // dir: -1 = kallista vasemmalle, 1 = oikealle, 0 = suoraan ylös
+    const burst = (x: number, y: number, n: number, spread: number, dir = 0) => {
       for (let i = 0; i < n; i++) {
-        const a = -Math.PI / 2 + (Math.random() - 0.5) * spread;
+        const a = -Math.PI / 2 + dir * 0.5 + (Math.random() - 0.5) * spread;
         const sp = 6 + Math.random() * 10;
         const r = Math.random();
         pieces.current.push({
@@ -60,9 +62,8 @@ export function Confetti({ burstKey }: { burstKey: number }) {
       }
     };
     // Kaksi tykkiä alakulmista ja sade ylhäältä
-    burst(0, h, 90, 1.2);
-    burst(w, h, 90, 1.2);
-    pieces.current.forEach((p, i) => { if (i < 90) p.vx = Math.abs(p.vx) * 0.9; else p.vx = -Math.abs(p.vx) * 0.9; });
+    burst(0, h, 90, 0.8, 1);
+    burst(w, h, 90, 0.8, -1);
     const t1 = window.setTimeout(() => burst(w / 2, h * 0.35, 120, Math.PI * 2), 700);
     const t2 = window.setTimeout(() => {
       for (let i = 0; i < 60; i++) burst(Math.random() * w, -20, 1, 0.4);
@@ -70,7 +71,8 @@ export function Confetti({ burstKey }: { burstKey: number }) {
     }, 1400);
 
     const tick = () => {
-      ctx.clearRect(0, 0, w + 100, h + 100);
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, window.innerWidth + 100, h + 100);
       const ps = pieces.current;
       for (const p of ps) {
         p.vy += 0.25; p.vx *= 0.99; p.vy *= 0.99;

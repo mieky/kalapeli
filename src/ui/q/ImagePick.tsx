@@ -7,7 +7,7 @@ import { MultipleChoice } from './MultipleChoice';
 type FishName = Extract<GeneratedQuestion, { type: 'fishName' }>;
 type FishPick = Extract<GeneratedQuestion, { type: 'fishPick' }>;
 type FishFamilyQ = Extract<GeneratedQuestion, { type: 'fishFamily' }>;
-type OnAnswer = (correct: boolean, detail?: unknown) => void;
+type OnAnswer = (correct: boolean) => void;
 
 function FishImg({ fishId, idx }: { fishId: string; idx: number }) {
   const src = fishImageSrc(fishId, idx);
@@ -30,17 +30,17 @@ export function FishPickQ({ q, onAnswer }: { q: FishPick; onAnswer: OnAnswer }) 
   const pick = (id: string) => {
     if (picked !== null) return;
     setPicked(id);
-    onAnswer(id === q.fishId, id);
+    onAnswer(id === q.fishId);
   };
   return (
     <div className="question">
       <h2 className="prompt">Missä kuvassa on laji "{name}"?</h2>
       <div className="image-grid">
-        {order.map(c => {
+        {order.map((c, n) => {
           const locked = picked !== null;
           const cls = !locked ? '' : c.fishId === q.fishId ? ' is-correct' : c.fishId === picked ? ' is-wrong' : ' is-dim';
           return (
-            <button key={c.fishId} className={'image-cell' + cls} disabled={locked} onClick={() => pick(c.fishId)} aria-label="Kalakuva">
+            <button key={c.fishId} className={'image-cell' + cls} disabled={locked} onClick={() => pick(c.fishId)} aria-label={`Kuva ${n + 1}`}>
               <FishImg fishId={c.fishId} idx={c.imageIdx} />
               {locked && c.fishId === q.fishId ? <span className="cell-mark">✅</span> : null}
               {locked && c.fishId === picked && c.fishId !== q.fishId ? <span className="cell-mark">❌</span> : null}

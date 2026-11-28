@@ -40,7 +40,7 @@ interface Props {
   revealWrongPart: boolean;
 }
 
-function QuestionView({ q, onAnswer, revealWrongPart }: { q: Question; onAnswer: (correct: boolean, detail?: unknown) => void; revealWrongPart: boolean }) {
+function QuestionView({ q, onAnswer, revealWrongPart }: { q: Question; onAnswer: (correct: boolean) => void; revealWrongPart: boolean }) {
   switch (q.type) {
     case 'mc':
       return (
@@ -76,7 +76,7 @@ export function Round({ session, onAnswer, onNext, onExit, revealWrongPart }: Pr
         <button className="icon-btn" onClick={onExit} aria-label="Lopeta kierros">✕</button>
       </header>
       <div className="bar" aria-hidden><div className="bar-fill" style={{ width: `${(session.index / total) * 100}%` }} /></div>
-      <QuestionView key={q.id + session.index} q={q} onAnswer={(c) => onAnswer(c)} revealWrongPart={revealWrongPart} />
+      <QuestionView key={q.id + session.index} q={q} onAnswer={onAnswer} revealWrongPart={revealWrongPart} />
       {session.phase === 'feedback' && last ? (
         <Feedback
           key={'fb' + session.index}

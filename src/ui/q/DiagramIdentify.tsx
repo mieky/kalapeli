@@ -4,7 +4,7 @@ import { MultipleChoice } from './MultipleChoice';
 
 type Q = Extract<GeneratedQuestion, { type: 'diagramIdentify' }>;
 
-export function DiagramIdentify({ q, onAnswer }: { q: Q; onAnswer: (correct: boolean, detail?: unknown) => void }) {
+export function DiagramIdentify({ q, onAnswer }: { q: Q; onAnswer: (correct: boolean) => void }) {
   return (
     <MultipleChoice
       prompt="Mikä korostettu osa on?"

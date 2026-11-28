@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import type { TFQuestion } from '../../types';
 
-interface Props { q: TFQuestion; onAnswer: (correct: boolean, detail?: unknown) => void }
+interface Props { q: TFQuestion; onAnswer: (correct: boolean) => void }
 
 export function TrueFalse({ q, onAnswer }: Props) {
   const [picked, setPicked] = useState<boolean | null>(null);
   const pick = (v: boolean) => {
     if (picked !== null) return;
     setPicked(v);
-    onAnswer(v === q.answer, v);
+    onAnswer(v === q.answer);
   };
   const btn = (v: boolean, label: string) => {
     const locked = picked !== null;

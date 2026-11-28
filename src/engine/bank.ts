@@ -13,10 +13,6 @@ export function buildBank(rng: Rng = Math.random): Question[] {
   return [...lis, ...evo, ...kas, ...kal, ...fishQuestions(fish, rng), ...diagramQuestions(diagrams, rng)];
 }
 
-export function allQuestionIds(): string[] {
-  return buildBank().map(q => q.id);
-}
-
 /** Arpoo generoidun kysymyksen harhat uudelleen (ID sama). Kutsu kun kysymys tulee kierrokselle. */
 export function regenerate(q: Question, rng: Rng = Math.random): Question {
   return regenerateQuestion(q, fish, diagrams, rng);

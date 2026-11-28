@@ -40,7 +40,11 @@ export function Result({ session, newRecord, onAgain, onHome }: Props) {
             {wrong.map(q => (
               <li key={q.id} className="card">
                 <div>{questionText(q)}</div>
-                <div className="wrong-answer">✅ {correctAnswerText(q)}</div>
+                <div className="wrong-answer">✅ {
+                  q.type === 'match' ? q.pairs.map(p => p.join(' → ')).join('; ')
+                  : q.type === 'order' ? q.steps.join(' → ')
+                  : correctAnswerText(q)
+                }</div>
                 <div className="muted">Kirja s. {q.page}</div>
               </li>
             ))}
