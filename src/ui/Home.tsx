@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { topics } from '../data/topics';
-import { audioState, playCorrect, setSoundEnabled, soundEnabled } from './sound';
+import { playCorrect, setSoundEnabled, soundEnabled } from './sound';
 import type { TopicId } from '../types';
 import type { GameState } from '../engine/storage';
 
@@ -23,11 +23,8 @@ export function Home({ state, counts, mastered, total, mistakeCount, onMix, onTo
     const on = !sound;
     setSoundEnabled(on);
     setSound(on);
-    if (on) playCorrect(1); // esimerkkiääni
-    // Väliaikainen diagnostiikka iOS-ääniongelmaan: näytetään äänilähteen tila hetken päästä.
-    window.setTimeout(() => setAudioInfo(audioState()), 600);
+    if (on) playCorrect(1); // example sound
   };
-  const [audioInfo, setAudioInfo] = useState('');
   return (
     <div className="screen">
       <h1>🐟 Biologian kertauspeli</h1>
@@ -48,7 +45,7 @@ export function Home({ state, counts, mastered, total, mistakeCount, onMix, onTo
         {topics.map(t => {
           const n = counts[t.id] ?? 0;
           const s = state.stats[t.id];
-          // Osaaminen: osuus aiheen kysymyksistä, joihin viimeisin vastaus oli oikein (Leitner-lokero ≥ 2).
+          // Mastery: share of the topic's questions whose latest answer was correct (Leitner box ≥ 2).
           const pct = n > 0 ? Math.round(((mastered[t.id] ?? 0) / n) * 100) : 0;
           return (
             <button key={t.id} className="card topic" disabled={n === 0} onClick={() => onTopic(t.id)}>
@@ -72,7 +69,7 @@ export function Home({ state, counts, mastered, total, mistakeCount, onMix, onTo
         <button className="link" onClick={onCredits}>Kuvien tekijät</button>
         <button className="link" onClick={onReset}>Nollaa edistyminen</button>
       </footer>
-      <p className="muted version">versio {__VERSION__}{audioInfo ? ` · ääni: ${audioInfo}` : ''}</p>
+      <p className="muted version">versio {__VERSION__}</p>
     </div>
   );
 }

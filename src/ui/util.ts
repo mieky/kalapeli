@@ -1,6 +1,6 @@
 import { fish } from '../data/fish';
 
-/** Muuntaa public/-polun (esim. 'img/fish/ahven-1.webp') URL:ksi, joka toimii base-polun kanssa. */
+/** Converts a public/ path (e.g. 'img/fish/ahven-1.webp') into a URL that works with the base path. */
 export function imgUrl(src: string): string {
   return import.meta.env.BASE_URL + src;
 }

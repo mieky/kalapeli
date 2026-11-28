@@ -3,7 +3,7 @@ import { shuffle } from '../../engine/shuffle';
 
 interface Props {
   prompt: string;
-  /** choices[0] on oikea */
+  /** choices[0] is the correct one */
   choices: string[];
   top?: ReactNode;
   onAnswer: (correct: boolean) => void;

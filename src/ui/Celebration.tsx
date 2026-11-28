@@ -23,7 +23,7 @@ function reducedMotion(): boolean {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
 }
 
-/** Täysruudun konfetti. `burstKey` vaihtamalla saa uuden purskeen. */
+/** Full-screen confetti. Changing `burstKey` triggers a new burst. */
 export function Confetti({ burstKey }: { burstKey: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pieces = useRef<Piece[]>([]);
@@ -45,7 +45,7 @@ export function Confetti({ burstKey }: { burstKey: number }) {
 
     pieces.current = [];
     const w = window.innerWidth, h = window.innerHeight;
-    // dir: -1 = kallista vasemmalle, 1 = oikealle, 0 = suoraan ylös
+    // dir: -1 = tilt left, 1 = right, 0 = straight up
     const burst = (x: number, y: number, n: number, spread: number, dir = 0) => {
       for (let i = 0; i < n; i++) {
         const a = -Math.PI / 2 + dir * 0.5 + (Math.random() - 0.5) * spread;
@@ -61,7 +61,7 @@ export function Confetti({ burstKey }: { burstKey: number }) {
         });
       }
     };
-    // Kaksi tykkiä alakulmista ja sade ylhäältä
+    // Two cannons from the bottom corners and a rain from the top
     burst(0, h, 90, 0.8, 1);
     burst(w, h, 90, 0.8, -1);
     const t1 = window.setTimeout(() => burst(w / 2, h * 0.35, 120, Math.PI * 2), 700);
@@ -106,7 +106,7 @@ export function Confetti({ burstKey }: { burstKey: number }) {
   return <canvas ref={canvasRef} className="confetti" aria-hidden="true" />;
 }
 
-/** Juhlaotsikko ja hassu kehu täydelle kierrokselle. */
+/** Celebration title and a silly compliment for a full round. */
 export function PerfectBanner({ onMore }: { onMore: () => void }) {
   const cheer = useMemo(() => CHEERS[Math.floor(Math.random() * CHEERS.length)]!, []);
   return (

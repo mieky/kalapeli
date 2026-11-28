@@ -36,7 +36,7 @@ interface Props {
   onAnswer: (correct: boolean) => void;
   onNext: () => void;
   onExit: () => void;
-  /** Kerrotaanko väärin napautetun osan nimi (ei kerrota, kun harjoitellaan juuri osia). */
+  /** Whether to reveal the name of the wrongly tapped part (not revealed when practising the parts themselves). */
   revealWrongPart: boolean;
 }
 

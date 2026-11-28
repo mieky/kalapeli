@@ -36,7 +36,7 @@ export function MatchPairs({ q, onAnswer }: Props) {
   };
 
   if (done) {
-    // Valmis: näytetään parit riveittäin, jotta yhteenkuuluvat näkyvät vierekkäin.
+    // Done: show the pairs row by row so that matching items appear side by side.
     return (
       <div className="question">
         <h2 className="prompt">{q.prompt}</h2>

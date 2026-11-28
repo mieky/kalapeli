@@ -1,7 +1,7 @@
 import type { StaticQuestion } from '../types';
 
 export const questions: StaticQuestion[] = [
-  // --- Monivalinnat ---
+  // --- Multiple choice ---
   {
     id: 'kas-001', topic: 'kasvit', page: 73, type: 'mc',
     prompt: 'Mihin kolmeen pääryhmään kasvit jaetaan?',
@@ -111,7 +111,7 @@ export const questions: StaticQuestion[] = [
     explain: 'Kosketus saa tomaatin valmistautumaan syöviin hyönteisiin, ja se kasvaa vähemmän.',
   },
 
-  // --- Tosi/epätosi ---
+  // --- True/false ---
   {
     id: 'kas-019', topic: 'kasvit', page: 74, type: 'tf',
     statement: 'Sammalilla ei ole juuria.',
@@ -185,7 +185,7 @@ export const questions: StaticQuestion[] = [
     explain: 'Monet hedelmäkasvit tarvitsevat hyönteispölytyksen tuottaakseen siemeniä ja hedelmiä.',
   },
 
-  // --- Yhdistä parit ---
+  // --- Match pairs ---
   {
     id: 'kas-031', topic: 'kasvit', page: 73, type: 'match',
     prompt: 'Yhdistä kasvi ja ryhmä, johon se kuuluu',
@@ -233,7 +233,7 @@ export const questions: StaticQuestion[] = [
     explain: 'Pölytyksestä seuraa hedelmöitys, ja hedelmöityksestä syntyy siemen.',
   },
 
-  // --- Järjestä ---
+  // --- Ordering ---
   {
     id: 'kas-035', topic: 'kasvit', page: 76, type: 'order',
     prompt: 'Järjestä siemenkasvin lisääntyminen vaiheittain',

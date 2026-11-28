@@ -11,7 +11,7 @@ export interface SessionState {
   streak: number;
   bestStreak: number;
   answers: AnswerRecord[];
-  /** Edellisen vastauksen pisteet (feedback-näkymää varten). */
+  /** Points from the previous answer (for the feedback view). */
   lastPoints: number;
 }
 
@@ -70,7 +70,7 @@ export function correctCount(state: SessionState): number {
   return state.answers.filter(a => a.correct).length;
 }
 
-/** Väärin menneet kysymykset (tulosnäkymän listaa varten). */
+/** Questions answered wrong (for the results view list). */
 export function wrongQuestions(state: SessionState): Question[] {
   const wrong = new Set(state.answers.filter(a => !a.correct).map(a => a.id));
   return state.questions.filter(q => wrong.has(q.id));

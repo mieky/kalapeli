@@ -89,7 +89,7 @@ describe('generate', () => {
       const f = fish.find(x => x.id === q.fishId)!;
       expect(q.choices[0]).toBe(f.familyName);
       expect(new Set(q.choices).size).toBe(q.choices.length);
-      expect(q.choices).toHaveLength(3); // fixturessa vain 3 heimoa
+      expect(q.choices).toHaveLength(3); // the fixture has only 3 families
     }
   });
   it('ID:t ovat deterministisiä ja uniikkeja; selitys sisältää heimon', () => {
@@ -200,7 +200,7 @@ describe('leitner', () => {
     const rng = mulberry32(7);
     let lo = 0;
     for (let i = 0; i < 1000; i++) if (pickForRound(two, s, 1, undefined, rng)[0]!.id === 'lo') lo++;
-    expect(lo).toBeGreaterThan(850); // odotus 16/17 = 94 %
+    expect(lo).toBeGreaterThan(850); // expected 16/17 = 94%
   });
   it('virhekierros: vain nähdyt lokero 1 -kysymykset', () => {
     let s = applyAnswer(emptyState(), 'kalat-0', false);

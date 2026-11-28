@@ -1,7 +1,7 @@
 import type { StaticQuestion } from '../types';
 
 export const questions: StaticQuestion[] = [
-  // --- Monivalinta ---
+  // --- Multiple choice ---
   {
     id: 'lis-001', topic: 'lisaantyminen', page: 32, type: 'mc',
     prompt: 'Mitä perinnöllisyys tarkoittaa?',
@@ -212,7 +212,7 @@ export const questions: StaticQuestion[] = [
     explain: 'Huulikalojen poikaset ovat ensin naaraita. Kun johtajakoiras kuolee, suurin naaras voi muuttua koiraaksi.',
   },
 
-  // --- Tosi/epätosi ---
+  // --- True/false ---
   {
     id: 'lis-020', topic: 'lisaantyminen', page: 33, type: 'tf',
     statement: 'Suvuttomasti syntyneillä jälkeläisillä on eri geenit kuin vanhemmillaan.',
@@ -274,7 +274,7 @@ export const questions: StaticQuestion[] = [
     explain: 'Huulikalat voivat vaihtaa sukupuolta: johtajakoiraan kuoltua suurin naaras voi muuttua koiraaksi.',
   },
 
-  // --- Yhdistä parit ---
+  // --- Match pairs ---
   {
     id: 'lis-030', topic: 'lisaantyminen', page: 38, type: 'match',
     prompt: 'Yhdistä käsite ja selitys',
@@ -322,7 +322,7 @@ export const questions: StaticQuestion[] = [
     explain: 'Perinnöllisyys tarkoittaa ominaisuuksien siirtymistä. Lisääntyminen on joko suvutonta tai suvullista.',
   },
 
-  // --- Järjestä ---
+  // --- Ordering ---
   {
     id: 'lis-034', topic: 'lisaantyminen', page: 34, type: 'order',
     prompt: 'Järjestä eläimen suvullinen lisääntyminen oikeaan järjestykseen',

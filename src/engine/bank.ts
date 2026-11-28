@@ -8,17 +8,17 @@ import { questions as kal } from '../data/q_kalat';
 import { diagramQuestions, fishQuestions, regenerateQuestion } from './generate';
 import type { Rng } from './shuffle';
 
-/** Kaikki kysymykset: staattiset + generoidut (tuoreilla harhoilla). */
+/** All questions: static + generated (with fresh distractors). */
 export function buildBank(rng: Rng = Math.random): Question[] {
   return [...lis, ...evo, ...kas, ...kal, ...fishQuestions(fish, rng), ...diagramQuestions(diagrams, rng)];
 }
 
-/** Arpoo generoidun kysymyksen harhat uudelleen (ID sama). Kutsu kun kysymys tulee kierrokselle. */
+/** Re-rolls the distractors of a generated question (same ID). Call when the question comes up in a round. */
 export function regenerate(q: Question, rng: Rng = Math.random): Question {
   return regenerateQuestion(q, fish, diagrams, rng);
 }
 
-/** Valmistaa kierroksen kysymykset tuoreina. */
+/** Prepares the round's questions fresh. */
 export function freshRound(picked: readonly Question[], rng: Rng = Math.random): Question[] {
   return picked.map(q => regenerate(q, rng));
 }

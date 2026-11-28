@@ -1,7 +1,7 @@
 import type { StaticQuestion } from '../types';
 
 export const questions: StaticQuestion[] = [
-  // --- Monivalinnat ---
+  // --- Multiple choice ---
   {
     id: 'kal-001', topic: 'kalat', page: 96, type: 'mc',
     prompt: 'Mikä tekee kaloista selkärankaisia?',
@@ -141,7 +141,7 @@ export const questions: StaticQuestion[] = [
     explain: 'Golfvirran kuljettamat ankeriaantoukat kehittyvät läpinäkyviksi ja niitä kutsutaan lasiankeriaiksi.',
   },
 
-  // --- Tosi/epätosi ---
+  // --- True/false ---
   {
     id: 'kal-024', topic: 'kalat', page: 96, type: 'tf',
     statement: 'Kaikki kalat ovat vaihtolämpöisiä.',
@@ -227,7 +227,7 @@ export const questions: StaticQuestion[] = [
     explain: 'Ankeriaat vaeltavat lisääntymään Sargassomerelle, ja ne ovat erittäin uhanalaisia.',
   },
 
-  // --- Yhdistä parit ---
+  // --- Match pairs ---
   {
     id: 'kal-038', topic: 'kalat', page: 99, type: 'match',
     prompt: 'Yhdistä kala ja sen suun muoto tai ravinnonhankinta',
@@ -275,7 +275,7 @@ export const questions: StaticQuestion[] = [
     explain: 'Uhanalaisuuden syitä ovat esimerkiksi liikakalastus ja voimalat.',
   },
 
-  // --- Järjestä ---
+  // --- Ordering ---
   {
     id: 'kal-042', topic: 'kalat', page: 100, type: 'order',
     prompt: 'Järjestä kalan lisääntyminen vaiheittain',

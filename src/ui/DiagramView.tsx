@@ -54,7 +54,7 @@ export function DiagramView({ diagramId, highlight, marks, onTap }: Props) {
   };
 
   const ratio = vb.w / vb.h;
-  // Leveä kaavio (kala) saa käyttää koko leveyden; korkea (metsätähti) rajataan 60vh:iin.
+  // A wide diagram (fish) may use the full width; a tall one (starflower) is capped at 60vh.
   const wide = ratio > 1.5;
   return (
     <>
@@ -71,7 +71,7 @@ export function DiagramView({ diagramId, highlight, marks, onTap }: Props) {
       {(marks ?? []).filter(m => m.label).map(m => {
         const a = diagram?.parts.find(p => p.id === m.partId)?.anchor;
         if (!a) return null;
-        // Nimilappu renkaan yläpuolelle (tai alapuolelle, jos osa on aivan yläreunassa); pidetään kuvan sisällä.
+        // Name label above the ring (or below it if the part is right at the top edge); kept inside the image.
         const left = Math.min(Math.max((a.x / vb.w) * 100, 14), 86);
         const top = (a.y / vb.h) * 100;
         const below = top < 18;

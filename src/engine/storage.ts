@@ -6,7 +6,7 @@ export const STORAGE_KEY = 'kalapeli.v1';
 export type Box = 1 | 2 | 3 | 4 | 5;
 export interface TopicStats { seen: number; correct: number }
 export interface GameState {
-  /** Vain jo nähdyt kysymykset. Puuttuva ID = uusi kysymys. */
+  /** Only questions already seen. A missing ID = a new question. */
   boxes: Record<string, Box>;
   stats: Record<TopicId, TopicStats>;
   bestStreak: number;
@@ -22,7 +22,7 @@ const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object
 const isCount = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0;
 const isBox = (v: unknown): v is Box => typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 5;
 
-/** Palauttaa validin tilan tai null. */
+/** Returns a valid state or null. */
 export function parseState(raw: unknown): GameState | null {
   if (!isObj(raw)) return null;
   const { boxes, stats, bestStreak } = raw;
@@ -52,7 +52,7 @@ export function load(): GameState {
   }
 }
 
-/** Palauttaa true, jos tallennus onnistui. */
+/** Returns true if saving succeeded. */
 export function save(state: GameState): boolean {
   try {
     globalThis.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -62,12 +62,12 @@ export function save(state: GameState): boolean {
   }
 }
 
-/** Nollaa edistymisen; palauttaa tyhjän tilan. */
+/** Resets progress; returns an empty state. */
 export function reset(): GameState {
   try {
     globalThis.localStorage.removeItem(STORAGE_KEY);
   } catch {
-    /* ei väliä */
+    /* does not matter */
   }
   return emptyState();
 }

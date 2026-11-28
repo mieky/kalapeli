@@ -154,15 +154,15 @@ li.choice { list-style: none; }
 @keyframes ringpulse { 50% { transform: translate(-50%, -50%) scale(1.2); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
-/* Kääntövinkki vain kapealla pystynäytöllä */
+/* Rotate hint only on a narrow portrait screen */
 .rotate-hint { display: none; margin: 6px 0 0; font-size: 0.85rem; text-align: center; }
 @media (orientation: portrait) and (max-width: 520px) { .rotate-hint { display: block; } }
 
-/* Yhdistä parit: valmis näkymä riveittäin */
+/* Match pairs: finished view row by row */
 .match-result { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .match-result li { display: block; text-align: left; cursor: default; }
 
-/* Täyden kierroksen juhlat */
+/* Full-round celebration */
 .confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 .perfect { text-align: center; margin: 4px 0 12px; }
 .perfect-title { font-size: clamp(2rem, 11vw, 3.4rem); font-weight: 900; letter-spacing: 0.02em; line-height: 1.1; }
@@ -177,12 +177,12 @@ li.choice { list-style: none; }
 @keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
 @media (prefers-reduced-motion: reduce) { .perfect-title span, .perfect-emojis span, .perfect-cheer { animation: none; } }
 
-/* Sekoitusnapit rinnakkain */
+/* Mix buttons side by side */
 .mix-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .mix-row .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; }
 .btn-sub { display: block; font-size: 0.8rem; font-weight: 500; opacity: 0.85; margin-top: 2px; }
 
-/* Nimilaput kaaviossa ja napautustieto */
+/* Name labels in the diagram and tap info */
 .part-tag { position: absolute; transform: translate(-50%, calc(-100% - 22px)); padding: 3px 8px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; white-space: nowrap; pointer-events: none; color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); z-index: 2; }
 .part-tag.tag-below { transform: translate(-50%, 22px); }
 .tag-correct { background: #2e9e4f; }
@@ -190,7 +190,7 @@ li.choice { list-style: none; }
 .tapped-info { margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 2px solid #d94040; background: color-mix(in srgb, #d94040 10%, transparent); display: grid; gap: 4px; }
 .tapped-explain { font-size: 0.92rem; opacity: 0.85; padding-left: 1.6em; }
 
-/* --- iOS: ei vaakavieritystä --- */
+/* --- iOS: no horizontal scrolling --- */
 html, body { overflow-x: clip; max-width: 100%; }
 @supports not (overflow: clip) { html, body { overflow-x: hidden; } }
 .choices-row, .match, .image-grid, .mix-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -199,11 +199,11 @@ html, body { overflow-x: clip; max-width: 100%; }
 .prompt, .statement, .choice { hyphens: auto; -webkit-hyphens: auto; }
 
 
-/* Kalakuvat kokonaan näkyviin ruudukossa */
+/* Show fish images in full in the grid */
 .image-cell .fish-img { object-fit: contain; background: var(--img-bg, #1a2423); }
 @media (prefers-color-scheme: light) { .image-cell .fish-img { background: var(--img-bg, #e6eeec); } }
 
-/* Näkyvämpi kääntökehote kapealla pystynäytöllä */
+/* More prominent rotate prompt on a narrow portrait screen */
 @media (orientation: portrait) and (max-width: 520px) {
   .rotate-hint { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; border: 2px dashed var(--accent); background: var(--accent-soft); font-size: 0.92rem; text-align: left; color: inherit; }
   .rotate-icon { font-size: 1.6rem; display: inline-block; animation: tilt 2s ease-in-out infinite; }

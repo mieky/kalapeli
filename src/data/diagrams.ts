@@ -1,6 +1,6 @@
 import type { Diagram } from '../types';
 
-// Ankkurit ovat SVG:n viewBox-koordinaateissa, ja kukin on oman osansa sisällä.
+// Anchors are in the SVG viewBox coordinates, and each lies inside its own part.
 export const diagrams: Diagram[] = [
   {
     id: 'kala',

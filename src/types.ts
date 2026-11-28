@@ -3,17 +3,17 @@ export type TopicId = 'lisaantyminen' | 'evoluutio' | 'kasvit' | 'kalat' | 'kala
 export interface Topic { id: TopicId; title: string; emoji: string; pages: string; }
 
 interface Base {
-  id: string;            // yksilöllinen ja pysyvä, esim. 'lis-012'
+  id: string;            // unique and stable, e.g. 'lis-012'
   topic: TopicId;
-  page: number;          // kirjan sivu, jolta vastaus löytyy
-  explain: string;       // 1–2 lausetta, miksi vastaus on oikein
+  page: number;          // book page where the answer can be found
+  explain: string;       // 1–2 sentences on why the answer is correct
 }
 
 export interface MCQuestion extends Base {
   type: 'mc';
   prompt: string;
-  choices: string[];     // 3–4 vaihtoehtoa; choices[0] on AINA oikea (UI sekoittaa)
-  image?: string;        // valinnainen polku public/-hakemiston alla
+  choices: string[];     // 3–4 options; choices[0] is ALWAYS the correct one (the UI shuffles)
+  image?: string;        // optional path under the public/ directory
 }
 
 export interface TFQuestion extends Base {
@@ -25,18 +25,18 @@ export interface TFQuestion extends Base {
 export interface MatchQuestion extends Base {
   type: 'match';
   prompt: string;
-  pairs: [string, string][];       // 4–6 paria [vasen, oikea]; UI näyttää enintään 5
+  pairs: [string, string][];       // 4–6 pairs [left, right]; the UI shows at most 5
 }
 
 export interface OrderQuestion extends Base {
   type: 'order';
   prompt: string;
-  steps: string[];                 // oikeassa järjestyksessä, 3–6 vaihetta
+  steps: string[];                 // in the correct order, 3–6 steps
 }
 
 export type StaticQuestion = MCQuestion | TFQuestion | MatchQuestion | OrderQuestion;
 
-// --- Kalalajit ---
+// --- Fish species ---
 export type FishFamily = 'ahvenkalat' | 'sarkikalat' | 'haukikalat' | 'lohikalat' | 'turskakalat' | 'kampelat' | 'ankeriaat';
 export interface FishImage { src: string; credit: string; license: string; sourceUrl: string; }
 export interface Fish {
@@ -48,12 +48,12 @@ export interface Fish {
   images: FishImage[];
 }
 
-// --- SVG-kaaviot ---
+// --- SVG diagrams ---
 export interface DiagramPart {
-  id: string;            // sama kuin SVG:n data-part
+  id: string;            // same as the SVG data-part
   name: string;
   explain: string;
-  anchor: { x: number; y: number };  // viewBox-koordinaateissa
+  anchor: { x: number; y: number };  // in viewBox coordinates
 }
 export interface Diagram {
   id: 'kala' | 'metsatahti';
@@ -62,7 +62,7 @@ export interface Diagram {
   parts: DiagramPart[];
 }
 
-// --- Generoidut kysymykset ---
+// --- Generated questions ---
 export type GeneratedQuestion =
   | { type: 'fishName';  id: string; topic: 'kalalajit'; page: 102; fishId: string; imageIdx: number; choices: string[]; explain: string }
   | { type: 'fishPick';  id: string; topic: 'kalalajit'; page: 102; fishId: string; choices: { fishId: string; imageIdx: number }[]; explain: string }

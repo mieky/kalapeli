@@ -1,6 +1,6 @@
 export type Rng = () => number;
 
-/** Seedattava deterministinen RNG testejä varten. */
+/** Seedable deterministic RNG for tests. */
 export function mulberry32(seed: number): Rng {
   let a = seed >>> 0;
   return () => {
@@ -12,7 +12,7 @@ export function mulberry32(seed: number): Rng {
   };
 }
 
-/** Fisher–Yates; palauttaa uuden taulukon. */
+/** Fisher–Yates; returns a new array. */
 export function shuffle<T>(arr: readonly T[], rng: Rng = Math.random): T[] {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -24,7 +24,7 @@ export function shuffle<T>(arr: readonly T[], rng: Rng = Math.random): T[] {
   return a;
 }
 
-/** Satunnaiset n alkiota ilman toistoa (alle n, jos taulukko on pienempi). */
+/** n random elements without repetition (fewer than n if the array is smaller). */
 export function sample<T>(arr: readonly T[], n: number, rng: Rng = Math.random): T[] {
   return shuffle(arr, rng).slice(0, Math.max(0, n));
 }

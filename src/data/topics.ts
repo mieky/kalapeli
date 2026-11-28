@@ -10,7 +10,7 @@ export const topics: Topic[] = [
   { id: 'kasvin_osat', title: 'Metsätähden rakenne', emoji: '🌼', pages: 's. 75' },
 ];
 
-/** Sallitut sivuvälit aiheittain (validointia varten). */
+/** Allowed page ranges per topic (for validation). */
 export const topicPageRange: Record<TopicId, [number, number]> = {
   lisaantyminen: [32, 39],
   evoluutio: [40, 47],

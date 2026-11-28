@@ -4,12 +4,12 @@ import type { Rng } from './shuffle';
 
 export const BOX_WEIGHTS: Record<Box, number> = { 1: 8, 2: 4, 3: 2, 4: 1, 5: 0.5 };
 
-/** Lokero painotuksessa: uusi (ei tilassa) = 1. */
+/** Box in the weighting: new (not in state) = 1. */
 export function boxOf(state: GameState, id: string): Box {
   return state.boxes[id] ?? 1;
 }
 
-/** Palauttaa uuden tilan; tila ei muutu. Jos topic annetaan, päivittyy myös aiheen tilasto. */
+/** Returns a new state; the original is not mutated. If topic is given, the topic statistics are updated too. */
 export function applyAnswer(state: GameState, id: string, correct: boolean, topic?: TopicId): GameState {
   const cur = state.boxes[id];
   const next: Box = correct ? (cur === undefined ? 2 : (Math.min(5, cur + 1) as Box)) : 1;
@@ -21,7 +21,7 @@ export function applyAnswer(state: GameState, id: string, correct: boolean, topi
   return { ...state, boxes: { ...state.boxes, [id]: next }, stats };
 }
 
-/** Kirjaa kokonaisen kierroksen vastaukset ja parhaan putken. */
+/** Records the answers of a whole round and the best streak. */
 export function applyRound(
   state: GameState,
   questions: readonly Question[],
@@ -36,7 +36,7 @@ export function applyRound(
   return s.bestStreak >= bestStreak ? s : { ...s, bestStreak };
 }
 
-/** Jo nähdyt kysymykset, jotka ovat lokerossa 1. Uudet eivät ole virheitä. */
+/** Already seen questions that are in box 1. New ones are not mistakes. */
 export function mistakes<Q extends { id: string }>(all: readonly Q[], state: GameState): Q[] {
   return all.filter(q => state.boxes[q.id] === 1);
 }
@@ -89,10 +89,10 @@ function weightedPick(
 }
 
 /**
- * Valitsee kierroksen kysymykset lokeropainotuksella (1 x8, 2 x4, 3 x2, 4 x1, 5 x0,5).
- * topics: rajaa aiheisiin. Sekoituksessa (ei topics tai useampi aihe) yksi aihe saa viedä enintään puolet.
- * Samaa ID:tä ei tule kahdesti, eikä samasta kalasta (fishId) yli 2 kysymystä.
- * Palauttaa vähemmän kuin n, jos säännöt eivät salli enempää.
+ * Picks the round's questions using box weighting (1 x8, 2 x4, 3 x2, 4 x1, 5 x0.5).
+ * topics: restricts to topics. In a mix (no topics or several topics) one topic may take at most half.
+ * The same ID never appears twice, and no more than 2 questions come from the same fish (fishId).
+ * Returns fewer than n if the rules do not allow more.
  */
 export function pickForRound(
   all: readonly Question[],
@@ -106,7 +106,7 @@ export function pickForRound(
   return weightedPick(pool, state, n, { topicCap: single ? n : Math.max(1, Math.floor(n / 2)), maxPerFish: 2 }, rng);
 }
 
-/** "Kertaa virheet" -kierros: vain lokero 1:n nähdyt kysymykset, ei aihekattoa. */
+/** "Review mistakes" round: only seen questions in box 1, no topic cap. */
 export function pickMistakesRound(all: readonly Question[], state: GameState, n = 12, rng: Rng = Math.random): Question[] {
   return weightedPick(mistakes(all, state), state, n, { topicCap: n, maxPerFish: 2 }, rng);
 }

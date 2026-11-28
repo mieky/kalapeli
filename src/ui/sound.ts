@@ -1,4 +1,4 @@
-// Pienet ääniefektit Web Audiolla (ei äänitiedostoja).
+// Small sound effects using Web Audio (no audio files).
 
 const KEY = 'kalapeli.sound';
 let ctx: AudioContext | null = null;
@@ -8,7 +8,7 @@ export function soundEnabled(): boolean {
 }
 
 export function setSoundEnabled(on: boolean): void {
-  try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* ei tallennusta */ }
+  try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* no storage */ }
 }
 
 function getCtx(): AudioContext | null {
@@ -18,7 +18,7 @@ function getCtx(): AudioContext | null {
       if (!AC) return null;
       ctx = new AC();
     }
-    // iOS voi jättää tilaan 'suspended' tai 'interrupted' (esim. puhelun tai lukituksen jälkeen).
+    // iOS may leave it in the 'suspended' or 'interrupted' state (e.g. after a call or a lock).
     if (ctx.state !== 'running') void ctx.resume();
     return ctx;
   } catch { return null; }
@@ -28,8 +28,8 @@ function audio(): AudioContext | null {
   return soundEnabled() ? getCtx() : null;
 }
 
-// iOS Safari: äänen saa "auki" vain suoraan kosketustapahtumasta. Avataan se jokaisella
-// kosketuksella (halpa), soittamalla hiljainen näyte – silloin myöhemmät soitot toimivat.
+// iOS Safari: audio can only be "unlocked" directly from a touch event. We unlock it on every
+// touch (cheap) by playing a silent sample – after that later playback works.
 function unlock() {
   const ac = getCtx();
   if (!ac) return;
@@ -38,7 +38,7 @@ function unlock() {
     src.buffer = ac.createBuffer(1, 1, 22050);
     src.connect(ac.destination);
     src.start(0);
-  } catch { /* ei haittaa */ }
+  } catch { /* harmless */ }
 }
 if (typeof document !== 'undefined') {
   for (const ev of ['touchend', 'pointerdown', 'keydown'] as const) {
@@ -59,8 +59,8 @@ function tone(ac: AudioContext, freq: number, start: number, dur: number, vol = 
   osc.stop(start + dur + 0.02);
 }
 
-/** Ajoittaa äänen vasta, kun AudioContext on käynnissä: iOS:llä herätys kestää hetken,
- *  ja sinä aikana currentTime seisoo – heti ajoitetut sävelet ehtisivät vanhentua. */
+/** Schedules the sound only once the AudioContext is running: on iOS waking up takes a moment,
+ *  and during that time currentTime stands still – immediately scheduled notes would go stale. */
 function play(fn: (ac: AudioContext, t: number) => void): void {
   const ac = audio();
   if (!ac) return;
@@ -69,24 +69,19 @@ function play(fn: (ac: AudioContext, t: number) => void): void {
   else ac.resume().then(run, () => {});
 }
 
-/** Äänilähteen tila diagnostiikkaa varten. */
-export function audioState(): string {
-  return ctx ? ctx.state : 'ei luotu';
-}
-
 const streakShift = (streak: number) => Math.pow(2, Math.min(Math.max(streak - 1, 0), 7) / 12);
 
-/** Kilahdus oikeasta vastauksesta; sävel nousee putken mukana (max +7 puolisäveltä). */
+/** Chime for a correct answer; the pitch rises with the streak (max +7 semitones). */
 export function playCorrect(streak: number): void {
   const shift = streakShift(streak);
   play((ac, t) => {
   tone(ac, 784 * shift, t, 0.18);          // G5
   tone(ac, 1175 * shift, t + 0.08, 0.35);  // D6
-  tone(ac, 2350 * shift, t + 0.08, 0.25, 0.04, 'triangle'); // kimallus
+  tone(ac, 2350 * shift, t + 0.08, 0.25, 0.04, 'triangle'); // sparkle
   });
 }
 
-/** Pieni fanfaari täydelle kierrokselle. */
+/** A small fanfare for a full round. */
 export function playFanfare(): void {
   play((ac, t) => {
     const notes = [523, 659, 784, 1047, 784, 1047, 1319];
@@ -95,7 +90,7 @@ export function playFanfare(): void {
   });
 }
 
-/** "Blub blub" – kaksi kuplaa: sinisävel, jonka korkeus pyyhkäisee nopeasti ylös. */
+/** "Blub blub" – two bubbles: a sine tone whose pitch sweeps quickly upward. */
 export function playBlub(streak: number): void {
   const shift = streakShift(streak);
   play((ac, t) => {

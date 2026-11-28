@@ -1,7 +1,7 @@
 import type { StaticQuestion } from '../types';
 
 export const questions: StaticQuestion[] = [
-  // --- Monivalinta ---
+  // --- Multiple choice ---
   {
     id: 'evo-001', topic: 'evoluutio', page: 40, type: 'mc',
     prompt: 'Mitä muuntelu tarkoittaa?',
@@ -201,7 +201,7 @@ export const questions: StaticQuestion[] = [
     explain: 'Darwin päätteli, että eri saarten kilpikonnat polveutuvat samasta lajista ja ovat sopeutuneet erilaisiin oloihin. Hän kirjoitti teoksen Lajien synty.',
   },
 
-  // --- Tosi/epätosi ---
+  // --- True/false ---
   {
     id: 'evo-019', topic: 'evoluutio', page: 40, type: 'tf',
     statement: 'Luonnossa saman lajin yksilöt ovat täsmälleen samanlaisia.',
@@ -263,7 +263,7 @@ export const questions: StaticQuestion[] = [
     explain: 'Merileguaanit syövät pääasiassa merilevää ja karsivat ylimääräisen suolan nenistään.',
   },
 
-  // --- Yhdistä parit ---
+  // --- Match pairs ---
   {
     id: 'evo-029', topic: 'evoluutio', page: 45, type: 'match',
     prompt: 'Yhdistä käsite ja selitys',
@@ -309,7 +309,7 @@ export const questions: StaticQuestion[] = [
     explain: 'Galápagossaarilla elää ainutlaatuisia lajeja, jotka auttoivat Darwinia kehittämään evoluutioteorian.',
   },
 
-  // --- Järjestä ---
+  // --- Ordering ---
   {
     id: 'evo-033', topic: 'evoluutio', page: 42, type: 'order',
     prompt: 'Järjestä metsäjänisten suojavärin muuttuminen sukupolvien aikana',

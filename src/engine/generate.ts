@@ -21,7 +21,7 @@ function familyIllative(n: string): string {
   return n;
 }
 
-/** Valitsee count harhaa: minSame–maxSame samasta heimosta (jos niitä on), loput muista heimoista. */
+/** Picks count distractors: minSame–maxSame from the same family (if there are any), the rest from other families. */
 function pickDistractors(correct: Fish, all: readonly Fish[], count: number, minSame: number, maxSame: number, rng: Rng): Fish[] {
   const others = all.filter(f => f.id !== correct.id);
   const same = shuffle(others.filter(f => f.family === correct.family), rng);
@@ -33,7 +33,7 @@ function pickDistractors(correct: Fish, all: readonly Fish[], count: number, min
 }
 
 export function makeFishName(f: Fish, imageIdx: number, all: readonly Fish[], rng: Rng = Math.random): FishName {
-  // nimet uniikkeja
+  // names are unique
   const pool = all.filter(x => x.name !== f.name);
   const uniq = Array.from(new Map(pool.map(x => [x.name, x])).values());
   const d = pickDistractors(f, uniq, 3, 1, 3, rng);
@@ -102,7 +102,7 @@ export function makeDiagramTap(d: Diagram, part: DiagramPart): DiagramTap {
   };
 }
 
-/** fishName (jokaisesta kuvasta), fishPick ja fishFamily (jokaisesta lajista). */
+/** fishName (from each image), fishPick and fishFamily (from each species). */
 export function fishQuestions(fish: readonly Fish[], rng: Rng = Math.random): GeneratedQuestion[] {
   const out: GeneratedQuestion[] = [];
   for (const f of fish) {
@@ -113,7 +113,7 @@ export function fishQuestions(fish: readonly Fish[], rng: Rng = Math.random): Ge
   return out;
 }
 
-/** diagramIdentify ja diagramTap jokaisesta osasta. */
+/** diagramIdentify and diagramTap from each part. */
 export function diagramQuestions(diagrams: readonly Diagram[], rng: Rng = Math.random): GeneratedQuestion[] {
   const out: GeneratedQuestion[] = [];
   for (const d of diagrams) {
@@ -125,7 +125,7 @@ export function diagramQuestions(diagrams: readonly Diagram[], rng: Rng = Math.r
   return out;
 }
 
-/** Arpoo generoidun kysymyksen harhat uudelleen; ID pysyy samana. Staattiset palautetaan sellaisenaan. */
+/** Re-rolls the distractors of a generated question; the ID stays the same. Static ones are returned as is. */
 export function regenerateQuestion(q: Question, fish: readonly Fish[], diagrams: readonly Diagram[], rng: Rng = Math.random): Question {
   switch (q.type) {
     case 'fishName': {

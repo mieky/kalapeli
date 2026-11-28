@@ -16,7 +16,7 @@ type Screen = 'home' | 'round' | 'result' | 'credits';
 export function App() {
   const all = useMemo(() => buildBank(), []);
   const [game, setGame] = useState(load);
-  // Kehitystilan oikotie juhlanäkymän testaamiseen: http://localhost:5173/kalapeli/?juhla
+  // Dev-mode shortcut for testing the celebration view: http://localhost:5173/kalapeli/?juhla
   const demoParty = import.meta.env.DEV && new URLSearchParams(location.search).has('juhla');
   const [screen, setScreen] = useState<Screen>(demoParty ? 'result' : 'home');
   const [kind, setKind] = useState<Kind>({ type: 'mix', n: 12 });
@@ -45,7 +45,7 @@ export function App() {
       k.type === 'mistakes' ? pickMistakesRound(all, game)
       : k.type === 'topic' ? pickForRound(all, game, 12, [k.topic])
       : pickForRound(all, game, k.n);
-    if (picked.length === 0) { setScreen('home'); return; } // esim. kaikki virheet jo kerrattu
+    if (picked.length === 0) { setScreen('home'); return; } // e.g. all mistakes already reviewed
     setKind(k);
     setSession(startSession(freshRound(picked)));
     setNewRecord(false);
@@ -54,7 +54,7 @@ export function App() {
 
   const answer = (correct: boolean) => {
     if (!session || session.phase !== 'question') return;
-    // Ääni soitetaan suoraan napautuksen käsittelijästä (iOS vaatii tämän).
+    // Sound is played directly from the tap handler (iOS requires this).
     if (correct) {
       const topic = session.questions[session.index]?.topic;
       const fishy = topic === 'kalat' || topic === 'kalalajit' || topic === 'kalan_osat';
