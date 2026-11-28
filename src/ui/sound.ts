@@ -1,6 +1,4 @@
 // Pienet ääniefektit Web Audiolla (ei äänitiedostoja).
-// iOS vaatii, että AudioContext luodaan/herätetään käyttäjän napautuksen aikana –
-// soitot tehdään vastausnapautuksen käsittelijästä, joten se toteutuu.
 
 const KEY = 'kalapeli.sound';
 let ctx: AudioContext | null = null;
@@ -13,17 +11,39 @@ export function setSoundEnabled(on: boolean): void {
   try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* ei tallennusta */ }
 }
 
-function audio(): AudioContext | null {
-  if (!soundEnabled()) return null;
+function getCtx(): AudioContext | null {
   try {
     if (!ctx) {
       const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AC) return null;
       ctx = new AC();
     }
-    if (ctx.state === 'suspended') void ctx.resume();
+    // iOS voi jättää tilaan 'suspended' tai 'interrupted' (esim. puhelun tai lukituksen jälkeen).
+    if (ctx.state !== 'running') void ctx.resume();
     return ctx;
   } catch { return null; }
+}
+
+function audio(): AudioContext | null {
+  return soundEnabled() ? getCtx() : null;
+}
+
+// iOS Safari: äänen saa "auki" vain suoraan kosketustapahtumasta. Avataan se jokaisella
+// kosketuksella (halpa), soittamalla hiljainen näyte – silloin myöhemmät soitot toimivat.
+function unlock() {
+  const ac = getCtx();
+  if (!ac) return;
+  try {
+    const src = ac.createBufferSource();
+    src.buffer = ac.createBuffer(1, 1, 22050);
+    src.connect(ac.destination);
+    src.start(0);
+  } catch { /* ei haittaa */ }
+}
+if (typeof document !== 'undefined') {
+  for (const ev of ['touchend', 'pointerdown', 'keydown'] as const) {
+    document.addEventListener(ev, unlock, { passive: true, capture: true });
+  }
 }
 
 function tone(ac: AudioContext, freq: number, start: number, dur: number, vol = 0.18, type: OscillatorType = 'sine') {
