@@ -27,6 +27,7 @@ export function Home({ state, counts, total, mistakeCount, onMix, onTopic, onMis
   return (
     <div className="screen">
       <h1>🐟 Biologian kertauspeli</h1>
+      {state.bestStreak > 0 && <p className="best-streak">Paras putki: 🔥 {state.bestStreak} oikein peräkkäin</p>}
       <div className="actions">
         <div className="mix-row">
           <button className="btn btn-primary btn-big" disabled={total === 0} onClick={() => onMix(12)}>
