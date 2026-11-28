@@ -54,10 +54,13 @@ export function DiagramView({ diagramId, highlight, marks, onTap }: Props) {
   };
 
   const ratio = vb.w / vb.h;
+  // Leveä kaavio (kala) saa käyttää koko leveyden; korkea (metsätähti) rajataan 60vh:iin.
+  const wide = ratio > 1.5;
   return (
+    <>
     <div
       className={'diagram' + (onTap ? ' is-tappable' : '')}
-      style={{ width: `min(100%, calc(60vh * ${ratio}))`, aspectRatio: `${vb.w} / ${vb.h}` }}
+      style={{ width: wide ? '100%' : `min(100%, calc(60vh * ${ratio}))`, aspectRatio: `${vb.w} / ${vb.h}` }}
     >
       <div ref={ref} className="diagram-svg" onClick={handleClick} dangerouslySetInnerHTML={{ __html: svg }} />
       {rings.map(r => {
@@ -66,5 +69,7 @@ export function DiagramView({ diagramId, highlight, marks, onTap }: Props) {
         return <span key={r.cls + r.partId} className={'ring ' + r.cls} style={{ left: `${(a.x / vb.w) * 100}%`, top: `${(a.y / vb.h) * 100}%` }} />;
       })}
     </div>
+    {wide && onTap && <p className="rotate-hint muted">📱↻ Vinkki: käännä puhelin vaakaan, niin kuva on isompi.</p>}
+    </>
   );
 }

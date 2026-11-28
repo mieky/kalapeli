@@ -152,3 +152,7 @@ li.choice { list-style: none; }
 .ring-wrong { border-color: #d94040; }
 @keyframes ringpulse { 50% { transform: translate(-50%, -50%) scale(1.2); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Kääntövinkki vain kapealla pystynäytöllä */
+.rotate-hint { display: none; margin: 6px 0 0; font-size: 0.85rem; text-align: center; }
+@media (orientation: portrait) and (max-width: 520px) { .rotate-hint { display: block; } }
