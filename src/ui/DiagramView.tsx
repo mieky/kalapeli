@@ -8,7 +8,7 @@ function svgFor(id: Diagram['id']): string | undefined {
   return svgFiles[`../diagrams/${id}.svg`];
 }
 
-export interface Mark { partId: string; kind: 'correct' | 'wrong' }
+export interface Mark { partId: string; kind: 'correct' | 'wrong'; label?: string }
 
 interface Props {
   diagramId: Diagram['id'];
@@ -67,6 +67,23 @@ export function DiagramView({ diagramId, highlight, marks, onTap }: Props) {
         const a = diagram?.parts.find(p => p.id === r.partId)?.anchor;
         if (!a) return null;
         return <span key={r.cls + r.partId} className={'ring ' + r.cls} style={{ left: `${(a.x / vb.w) * 100}%`, top: `${(a.y / vb.h) * 100}%` }} />;
+      })}
+      {(marks ?? []).filter(m => m.label).map(m => {
+        const a = diagram?.parts.find(p => p.id === m.partId)?.anchor;
+        if (!a) return null;
+        // Nimilappu renkaan yläpuolelle (tai alapuolelle, jos osa on aivan yläreunassa); pidetään kuvan sisällä.
+        const left = Math.min(Math.max((a.x / vb.w) * 100, 14), 86);
+        const top = (a.y / vb.h) * 100;
+        const below = top < 18;
+        return (
+          <span
+            key={'tag' + m.partId}
+            className={'part-tag ' + (m.kind === 'correct' ? 'tag-correct' : 'tag-wrong') + (below ? ' tag-below' : '')}
+            style={{ left: `${left}%`, top: `${top}%` }}
+          >
+            {m.kind === 'correct' ? '✅ ' : '❌ '}{m.label}
+          </span>
+        );
       })}
     </div>
     {wide && onTap && <p className="rotate-hint muted">📱↻ Vinkki: käännä puhelin vaakaan, niin kuva on isompi.</p>}

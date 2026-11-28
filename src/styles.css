@@ -180,3 +180,11 @@ li.choice { list-style: none; }
 .mix-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .mix-row .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; }
 .btn-sub { display: block; font-size: 0.8rem; font-weight: 500; opacity: 0.85; margin-top: 2px; }
+
+/* Nimilaput kaaviossa ja napautustieto */
+.part-tag { position: absolute; transform: translate(-50%, calc(-100% - 22px)); padding: 3px 8px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; white-space: nowrap; pointer-events: none; color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); z-index: 2; }
+.part-tag.tag-below { transform: translate(-50%, 22px); }
+.tag-correct { background: #2e9e4f; }
+.tag-wrong { background: #d94040; }
+.tapped-info { margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 2px solid #d94040; background: color-mix(in srgb, #d94040 10%, transparent); display: grid; gap: 4px; }
+.tapped-explain { font-size: 0.92rem; opacity: 0.85; padding-left: 1.6em; }

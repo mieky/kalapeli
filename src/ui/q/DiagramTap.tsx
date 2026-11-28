@@ -14,16 +14,24 @@ export function DiagramTap({ q, onAnswer }: { q: Q; onAnswer: (correct: boolean,
     setTapped(id);
     onAnswer(id === q.partId, id);
   };
+  const tappedPart = tapped ? diagrams.find(d => d.id === q.diagramId)?.parts.find(p => p.id === tapped) : undefined;
+  const tappedName = tappedPart?.name ?? tapped ?? '';
   let marks: Mark[] | undefined;
-  if (tapped !== null) marks = tapped === q.partId ? [{ partId: q.partId, kind: 'correct' }] : [{ partId: tapped, kind: 'wrong' }, { partId: q.partId, kind: 'correct' }];
+  if (tapped !== null) {
+    marks = tapped === q.partId
+      ? [{ partId: q.partId, kind: 'correct', label: name }]
+      : [{ partId: tapped, kind: 'wrong', label: tappedName }, { partId: q.partId, kind: 'correct', label: name }];
+  }
   return (
     <div className="question">
       <h2 className="prompt">Napauta: {name}</h2>
       <DiagramView diagramId={q.diagramId} marks={marks} onTap={tap} />
       {tapped !== null && tapped !== q.partId ? (
-        <p className="muted">
-          Napautit: {diagrams.find(d => d.id === q.diagramId)?.parts.find(p => p.id === tapped)?.name ?? tapped} (punainen). Oikea: {name} (vihreä).
-        </p>
+        <div className="tapped-info">
+          <div>❌ Napautit: <strong>{tappedName}</strong></div>
+          {tappedPart?.explain ? <div className="tapped-explain">{tappedName[0]!.toUpperCase() + tappedName.slice(1)}: {tappedPart.explain}</div> : null}
+          <div>✅ Oikea osa: <strong>{name}</strong> (vihreä)</div>
+        </div>
       ) : null}
     </div>
   );
