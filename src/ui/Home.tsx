@@ -69,6 +69,7 @@ export function Home({ state, counts, mastered, total, mistakeCount, onMix, onTo
         <button className="link" onClick={onCredits}>Kuvien tekijät</button>
         <button className="link" onClick={onReset}>Nollaa edistyminen</button>
       </footer>
+      <p className="muted version">versio {__VERSION__}</p>
     </div>
   );
 }

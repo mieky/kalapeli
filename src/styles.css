@@ -212,3 +212,4 @@ html, body { overflow-x: clip; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .rotate-icon { animation: none; } }
 
 .best-streak { margin: -4px 0 12px; font-weight: 600; color: var(--muted); }
+.version { text-align: center; font-size: .75rem; margin-top: 4px; }
