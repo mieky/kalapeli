@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" role="img">
+<title>Kalan rakenne</title>
+<g data-part="pyrstoeva">
+  <path d="M196,232 C165,205 105,165 38,92 C66,150 84,200 90,246 C84,292 66,342 38,400 C105,325 165,272 196,250 Z" fill="var(--fish-fin, #a3b3ba)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M190,236 C150,215 100,172 62,128 M188,241 C150,235 120,238 92,246 M190,247 C150,270 100,318 62,368" fill="none" stroke="var(--fish-line, #3a4a52)" stroke-width="1" opacity=".55"/>
+</g>
+<g data-part="selkaeva">
+  <path d="M510,146 C530,112 562,82 596,64 C606,96 620,124 640,146 Z" fill="var(--fish-fin, #a3b3ba)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M540,140 C556,118 572,98 592,76 M565,142 C578,122 590,104 598,84 M590,143 C598,125 602,108 604,92" fill="none" stroke="var(--fish-line, #3a4a52)" stroke-width="1" opacity=".55"/>
+</g>
+<g data-part="rasvaeva">
+  <path d="M252,200 C256,184 282,178 298,186 C296,196 280,204 262,206 Z" fill="var(--fish-fin, #a3b3ba)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="276" cy="192" r="22" fill="transparent" class="hit"/>
+</g>
+<g data-part="peraeva">
+  <path d="M338,316 C342,344 350,366 360,388 C386,376 410,362 420,346 Z" fill="var(--fish-fin, #a3b3ba)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M352,330 C356,350 360,366 364,378 M372,334 C374,352 372,364 372,372 M392,342 C390,354 384,362 380,368" fill="none" stroke="var(--fish-line, #3a4a52)" stroke-width="1" opacity=".55"/>
+</g>
+<g data-part="vatsaeva">
+  <path d="M598,362 L668,362 C652,392 628,416 598,428 C604,402 604,382 598,362 Z" fill="var(--fish-fin, #a3b3ba)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M612,368 C612,388 610,402 606,416 M630,368 C628,388 622,402 614,416 M648,366 C644,384 636,398 624,410" fill="none" stroke="var(--fish-line, #3a4a52)" stroke-width="1" opacity=".55"/>
+</g>
+<g data-part="rintaeva">
+  <path d="M846,322 C830,352 808,386 778,416 C832,412 872,376 886,326 Z" fill="var(--fish-fin, #a3b3ba)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M850,332 C838,360 820,386 800,404 M862,336 C852,362 838,382 818,402 M874,336 C868,356 856,376 838,396" fill="none" stroke="var(--fish-line, #3a4a52)" stroke-width="1" opacity=".55"/>
+</g>
+<g id="runko">
+  <path d="M190,226 C250,212 300,196 360,172 C430,148 500,138 580,138 C680,138 760,142 820,160 C880,176 930,212 962,250 C968,258 962,268 950,272 C920,290 880,326 830,350 C760,368 660,368 560,366 C470,364 400,346 340,318 C290,298 240,276 190,258 Z" fill="var(--fish-body, #b9c4c9)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M190,226 C250,212 300,196 360,172 C430,148 500,138 580,138 C680,138 760,142 820,160 C880,176 930,212 962,250 C930,232 880,216 820,214 C700,206 480,196 360,200 C300,206 240,222 190,238 Z" fill="var(--fish-back, #8d9ea6)" opacity=".55"/>
+</g>
+<ellipse cx="898" cy="208" rx="34" ry="21" fill="var(--fish-cavity, #f6d5cf)" stroke="var(--fish-cavity-line, #a8403f)" stroke-width="2.5"/>
+<path d="M345,196 C410,172 520,164 620,164 C710,164 770,168 815,178 C835,188 846,210 846,240 C846,290 846,320 840,344 C790,354 700,358 600,357 C500,355 420,340 370,317 C355,292 345,240 345,196 Z" fill="var(--fish-cavity, #f6d5cf)" stroke="var(--fish-cavity-line, #a8403f)" stroke-width="4" stroke-linejoin="round"/>
+<g data-part="selkaranka">
+  <rect x="350" y="180" width="484" height="13" rx="6" fill="var(--fish-bone, #f3ecd2)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.5"/>
+  <path d="M358,181 L358,193 M371,181 L371,193 M384,181 L384,193 M397,181 L397,193 M410,181 L410,193 M423,181 L423,193 M436,181 L436,193 M449,181 L449,193 M462,181 L462,193 M475,181 L475,193 M488,181 L488,193 M501,181 L501,193 M514,181 L514,193 M527,181 L527,193 M540,181 L540,193 M553,181 L553,193 M566,181 L566,193 M579,181 L579,193 M592,181 L592,193 M605,181 L605,193 M618,181 L618,193 M631,181 L631,193 M644,181 L644,193 M657,181 L657,193 M670,181 L670,193 M683,181 L683,193 M696,181 L696,193 M709,181 L709,193 M722,181 L722,193 M735,181 L735,193 M748,181 L748,193 M761,181 L761,193 M774,181 L774,193 M787,181 L787,193 M800,181 L800,193 M813,181 L813,193 M826,181 L826,193 " stroke="var(--fish-line, #3a4a52)" stroke-width="1.5" opacity=".6"/>
+</g>
+<g data-part="munuainen">
+  <path d="M392,203 C500,198 700,198 792,203 L792,212 C700,219 500,219 392,213 Z" fill="var(--fish-kidney, #8c1f2b)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.5" stroke-linejoin="round"/>
+</g>
+<g data-part="uimarakko">
+  <path d="M385,226 C470,218 700,218 772,228 C794,240 788,256 768,266 C700,274 480,276 395,266 C374,256 370,238 385,226 Z" fill="var(--fish-bladder, #f1f4ee)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M430,232 C520,226 660,226 740,234" fill="none" stroke="var(--fish-line, #3a4a52)" stroke-width="1" opacity=".25"/>
+</g>
+<g data-part="sukurauhanen">
+  <path d="M398,310 C400,284 440,272 500,274 C545,276 560,296 556,320 C550,344 520,350 480,350 C430,350 396,338 398,310 Z" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <g opacity=".5"><circle cx="420" cy="300" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="445" cy="288" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="470" cy="282" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="495" cy="284" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="430" cy="322" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="455" cy="312" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="480" cy="306" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="505" cy="304" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="525" cy="296" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="445" cy="336" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="470" cy="330" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="495" cy="326" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="518" cy="322" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="408" cy="314" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="540" cy="314" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/><circle cx="505" cy="340" r="10" fill="var(--fish-gonad, #f2a03a)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/></g>
+</g>
+<g data-part="mahalaukku">
+  <path d="M572,304 C572,278 640,268 696,282 C712,300 708,330 684,342 C640,350 590,346 572,304 Z" fill="var(--fish-stomach, #3d8fd1)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M590,300 C620,290 660,290 690,300 M594,322 C625,334 660,334 686,322" fill="none" stroke="var(--fish-stomach-light, #6bb0e6)" stroke-width="3"/>
+  <circle cx="596" cy="285" r="9" fill="var(--fish-stomach-light, #6bb0e6)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/>
+  <circle cx="614" cy="278" r="9" fill="var(--fish-stomach-light, #6bb0e6)" stroke="var(--fish-line, #3a4a52)" stroke-width="1.2"/>
+</g>
+<g data-part="maksa">
+  <path d="M708,296 C712,276 746,268 770,280 C782,300 778,328 758,340 C732,346 710,332 708,296 Z" fill="var(--fish-liver, #9b4a35)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M724,292 C738,288 752,292 764,302" fill="none" stroke="var(--fish-line, #3a4a52)" stroke-width="1" opacity=".4"/>
+</g>
+<g data-part="sydan" transform="translate(808,326) scale(.9) translate(-808,-322)">
+  <path d="M786,322 C782,304 800,296 810,304 C820,296 838,304 832,322 C826,336 812,342 808,344 C800,340 790,334 786,322 Z" fill="var(--fish-heart, #d6252e)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="808" cy="322" r="22" fill="transparent" class="hit"/>
+</g>
+<g data-part="kidukset">
+  <path d="M838,198 C792,208 766,240 778,284 C796,294 820,294 840,288 Z" fill="var(--fish-gill, #e04b57)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M834,212 C804,222 788,246 794,278 M822,214 C800,226 792,250 800,280 M810,216 C796,232 796,254 806,282" fill="none" stroke="var(--fish-gill-light, #f08a92)" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g data-part="kiduskansi">
+  <path d="M832,182 C860,212 866,300 846,342 C880,336 900,292 898,250 C896,212 876,192 832,182 Z" fill="var(--fish-body, #b9c4c9)" fill-opacity=".55" stroke="var(--fish-line, #3a4a52)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M872,212 C884,242 884,282 866,320" fill="none" stroke="var(--fish-line, #3a4a52)" stroke-width="1" opacity=".5"/>
+</g>
+<g data-part="kylkiviiva">
+  <path d="M200,243 C250,238 300,236 344,230" fill="none" stroke="transparent" stroke-width="24" stroke-linecap="round" class="hit"/>
+  <path d="M200,243 C250,238 300,236 344,230" fill="none" stroke="var(--fish-line, #3a4a52)" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8"/>
+</g>
+<g data-part="aivot">
+  <path d="M884,208 C884,196 898,192 906,198 C916,194 926,200 922,210 C924,220 910,224 902,220 C890,222 882,216 884,208 Z" fill="var(--fish-brain, #b8d46a)" stroke="var(--fish-line, #3a4a52)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M896,200 C898,208 896,214 900,220 M910,198 C910,206 912,212 912,220" fill="none" stroke="var(--fish-line, #3a4a52)" stroke-width="1" opacity=".5"/>
+  <circle cx="903" cy="209" r="22" fill="transparent" class="hit"/>
+</g>
+<g id="paa">
+  <circle cx="935" cy="247" r="12" fill="#fff" stroke="var(--fish-line, #3a4a52)" stroke-width="2"/>
+  <circle cx="937" cy="247" r="6.5" fill="var(--fish-line, #3a4a52)"/>
+  <path d="M962,255 C945,262 925,266 905,262" fill="none" stroke="var(--fish-line, #3a4a52)" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+</svg>

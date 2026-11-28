@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img">
+<title>Metsätähden rakenne</title>
+<g id="yhdysviivat" fill="none" stroke="var(--plant-zoom-ring, #5d6b57)" stroke-width="1.6">
+  <path d="M294,108 L384.8,49.2 M294,108 L343,204.4"/>
+  <path d="M392,354 L555.6,682.4 M392,354 L333.5,716.2"/>
+</g>
+<g data-part="juuret">
+  <path d="M250,650 C250,700 252,740 250,800" fill="none" stroke="transparent" stroke-width="44" stroke-linecap="round" class="hit"/>
+  <path d="M250,690 C230,710 205,730 180,760 M250,720 C270,740 290,758 316,782 M250,745 C235,770 220,790 206,820 M251,770 C262,792 274,812 284,836 M180,760 C170,775 162,788 156,806 M316,782 C324,794 330,806 336,824 M206,820 C200,830 196,840 194,852 M284,836 C288,846 290,856 290,866 M250,800 C246,820 244,840 242,862 M212,742 C196,744 182,748 170,756 M292,760 C306,760 320,764 332,770" fill="none" stroke="var(--plant-root, #a8793f)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M250,650 C250,700 252,740 250,800" fill="none" stroke="var(--plant-root, #a8793f)" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g data-part="varsi">
+  <path d="M250,300 C256,400 244,520 250,660" fill="none" stroke="transparent" stroke-width="40" stroke-linecap="round" class="hit"/>
+  <path d="M250,150 C250,200 250,250 250,300 C256,400 244,520 250,660" fill="none" stroke="var(--plant-line, #2f4a2a)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M250,150 C250,200 250,250 250,300 C256,400 244,520 250,660" fill="none" stroke="var(--plant-stem, #6a9f46)" stroke-width="5.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(250,300) rotate(160)">
+    <path d="M0,0 C35,-43 108.5,-40 175,-6 C112,17 38.5,33 0,0 Z" fill="var(--plant-leaf, #6fae4f)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4,0 C70,-3 122.5,-5 169,-6" fill="none" stroke="var(--plant-leaf-dark, #4c8a3a)" stroke-width="2"/>
+  </g>
+<g transform="translate(250,300) rotate(-160)">
+    <path d="M0,0 C30,-20.6 93,-18 150,4.8 C96,31.4 33,28.6 0,0 Z" fill="var(--plant-leaf, #6fae4f)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4,0 C60,2.4 105,4 144,4.8" fill="none" stroke="var(--plant-leaf-dark, #4c8a3a)" stroke-width="2"/>
+  </g>
+<g transform="translate(250,300) rotate(-115)">
+    <path d="M0,0 C23,-32.4 71.3,-30 115,-3.6 C73.6,15.6 25.3,26.4 0,0 Z" fill="var(--plant-leaf, #6fae4f)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4,0 C46,-1.8 80.5,-3 109,-3.6" fill="none" stroke="var(--plant-leaf-dark, #4c8a3a)" stroke-width="2"/>
+  </g>
+<g transform="translate(250,300) rotate(-62)">
+    <path d="M0,0 C24,-22.6 74.4,-20 120,3.6 C76.8,29.4 26.4,28.6 0,0 Z" fill="var(--plant-leaf, #6fae4f)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4,0 C48,1.8 84,3 114,3.6" fill="none" stroke="var(--plant-leaf-dark, #4c8a3a)" stroke-width="2"/>
+  </g>
+<g transform="translate(250,300) rotate(118)">
+    <path d="M0,0 C16,-19.8 49.6,-18 80,0 C51.2,16.2 17.6,19.8 0,0 Z" fill="var(--plant-leaf, #6fae4f)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4,0 C32,0 56,0 74,0" fill="none" stroke="var(--plant-leaf-dark, #4c8a3a)" stroke-width="2"/>
+  </g>
+<g transform="translate(250,300) rotate(-22)">
+    <path d="M0,0 C28,-27 86.8,-24 140,3.6 C89.6,33 30.8,33 0,0 Z" fill="var(--plant-leaf, #6fae4f)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4,0 C56,1.8 98,3 134,3.6" fill="none" stroke="var(--plant-leaf-dark, #4c8a3a)" stroke-width="2"/>
+  </g>
+<g data-part="lehti">
+  <g transform="translate(250,300) rotate(22)">
+    <path d="M0,0 C40,-36 124,-32 200,4.8 C128,44 44,44 0,0 Z" fill="var(--plant-leaf, #6fae4f)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4,0 C80,2.4 140,4 194,4.8" fill="none" stroke="var(--plant-leaf-dark, #4c8a3a)" stroke-width="2"/>
+  </g>
+</g>
+<g transform="translate(250,520) rotate(60)">
+    <path d="M0,0 C9.2,-13.2 28.5,-12 46,0 C29.4,10.8 10.1,13.2 0,0 Z" fill="var(--plant-leaf, #6fae4f)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4,0 C18.4,0 32.2,0 40,0" fill="none" stroke="var(--plant-leaf-dark, #4c8a3a)" stroke-width="2"/>
+  </g>
+<circle cx="392" cy="354" r="6" fill="none" stroke="var(--plant-zoom-ring, #5d6b57)" stroke-width="2"/>
+<g data-part="kukka">
+  <g transform="translate(250,108)">
+    <g transform="rotate(0)"><path d="M0,0 C-14,-10 -11.200000000000001,-34 0,-40 C11.200000000000001,-34 14,-10 0,0 Z" fill="var(--plant-petal, #fdfdf8)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0,-4.8 L0,-32" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.2" fill="none"/></g><g transform="rotate(51.42857142857143)"><path d="M0,0 C-14,-10 -11.200000000000001,-34 0,-40 C11.200000000000001,-34 14,-10 0,0 Z" fill="var(--plant-petal, #fdfdf8)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0,-4.8 L0,-32" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.2" fill="none"/></g><g transform="rotate(102.85714285714286)"><path d="M0,0 C-14,-10 -11.200000000000001,-34 0,-40 C11.200000000000001,-34 14,-10 0,0 Z" fill="var(--plant-petal, #fdfdf8)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0,-4.8 L0,-32" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.2" fill="none"/></g><g transform="rotate(154.28571428571428)"><path d="M0,0 C-14,-10 -11.200000000000001,-34 0,-40 C11.200000000000001,-34 14,-10 0,0 Z" fill="var(--plant-petal, #fdfdf8)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0,-4.8 L0,-32" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.2" fill="none"/></g><g transform="rotate(205.71428571428572)"><path d="M0,0 C-14,-10 -11.200000000000001,-34 0,-40 C11.200000000000001,-34 14,-10 0,0 Z" fill="var(--plant-petal, #fdfdf8)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0,-4.8 L0,-32" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.2" fill="none"/></g><g transform="rotate(257.14285714285717)"><path d="M0,0 C-14,-10 -11.200000000000001,-34 0,-40 C11.200000000000001,-34 14,-10 0,0 Z" fill="var(--plant-petal, #fdfdf8)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0,-4.8 L0,-32" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.2" fill="none"/></g><g transform="rotate(308.57142857142856)"><path d="M0,0 C-14,-10 -11.200000000000001,-34 0,-40 C11.200000000000001,-34 14,-10 0,0 Z" fill="var(--plant-petal, #fdfdf8)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0,-4.8 L0,-32" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.2" fill="none"/></g>
+    <circle r="7" fill="var(--plant-anther, #f2c230)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.4"/>
+    <circle r="36" fill="transparent" class="hit"/>
+  </g>
+</g>
+<g id="zoom-kukka">
+  <clipPath id="clipF"><circle cx="450" cy="150" r="120"/></clipPath>
+  <circle cx="450" cy="150" r="120" fill="var(--plant-zoom-bg, #f1ebd8)"/>
+  <g clip-path="url(#clipF)">
+    <path d="M450,300 L450,205" fill="none" stroke="var(--plant-line, #2f4a2a)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M450,300 L450,205" fill="none" stroke="var(--plant-stem, #6a9f46)" stroke-width="4.5" stroke-linecap="round"/>
+    <g data-part="verholehdet">
+      <g transform="translate(450,209)">
+        <path d="M0,0 C-30,-2 -62,10 -90,34 C-60,34 -26,24 0,6 Z" fill="var(--plant-sepal, #7bbf55)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M0,0 C30,-2 62,10 90,34 C60,34 26,24 0,6 Z" fill="var(--plant-sepal, #7bbf55)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M0,2 C-14,20 -24,44 -26,70 C-8,50 2,28 0,6 Z" fill="var(--plant-sepal, #7bbf55)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M0,2 C14,20 24,44 26,70 C8,50 -2,28 0,6 Z" fill="var(--plant-sepal, #7bbf55)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g data-part="teralehdet">
+      <g transform="translate(450,205)"><g transform="rotate(-82)"><path d="M0,0 C-30,-25 -24,-85 0,-100 C24,-85 30,-25 0,0 Z" fill="var(--plant-petal, #fdfdf8)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0,-12 L0,-80" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.2" fill="none"/></g><g transform="rotate(-46)"><path d="M0,0 C-30,-25 -24,-85 0,-100 C24,-85 30,-25 0,0 Z" fill="var(--plant-petal, #fdfdf8)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0,-12 L0,-80" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.2" fill="none"/></g><g transform="rotate(-14)"><path d="M0,0 C-30,-25 -24,-85 0,-100 C24,-85 30,-25 0,0 Z" fill="var(--plant-petal, #fdfdf8)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0,-12 L0,-80" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.2" fill="none"/></g><g transform="rotate(14)"><path d="M0,0 C-30,-25 -24,-85 0,-100 C24,-85 30,-25 0,0 Z" fill="var(--plant-petal, #fdfdf8)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0,-12 L0,-80" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.2" fill="none"/></g><g transform="rotate(46)"><path d="M0,0 C-30,-25 -24,-85 0,-100 C24,-85 30,-25 0,0 Z" fill="var(--plant-petal, #fdfdf8)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0,-12 L0,-80" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.2" fill="none"/></g><g transform="rotate(82)"><path d="M0,0 C-30,-25 -24,-85 0,-100 C24,-85 30,-25 0,0 Z" fill="var(--plant-petal, #fdfdf8)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0,-12 L0,-80" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.2" fill="none"/></g></g>
+    </g>
+    <g data-part="hede">
+      <g transform="translate(450,205)"><path d="M0,0 C-11.600000000000001,-17 -46.400000000000006,-23.799999999999997 -58,-34" fill="none" stroke="var(--plant-line, #2f4a2a)" stroke-width="3.2" stroke-linecap="round"/><path d="M0,0 C-11.600000000000001,-17 -46.400000000000006,-23.799999999999997 -58,-34" fill="none" stroke="var(--plant-petal, #fdfdf8)" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="-58" cy="-34" rx="8" ry="5.5" transform="rotate(-59.62087398863167 -58 -34)" fill="var(--plant-anther, #f2c230)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.5"/><path d="M0,0 C-6.800000000000001,-32 -27.200000000000003,-44.8 -34,-64" fill="none" stroke="var(--plant-line, #2f4a2a)" stroke-width="3.2" stroke-linecap="round"/><path d="M0,0 C-6.800000000000001,-32 -27.200000000000003,-44.8 -34,-64" fill="none" stroke="var(--plant-petal, #fdfdf8)" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="-34" cy="-64" rx="8" ry="5.5" transform="rotate(-27.979474388480156 -34 -64)" fill="var(--plant-anther, #f2c230)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.5"/><path d="M0,0 C6.800000000000001,-32 27.200000000000003,-44.8 34,-64" fill="none" stroke="var(--plant-line, #2f4a2a)" stroke-width="3.2" stroke-linecap="round"/><path d="M0,0 C6.800000000000001,-32 27.200000000000003,-44.8 34,-64" fill="none" stroke="var(--plant-petal, #fdfdf8)" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="34" cy="-64" rx="8" ry="5.5" transform="rotate(27.97947438848015 34 -64)" fill="var(--plant-anther, #f2c230)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.5"/><path d="M0,0 C11.600000000000001,-17 46.400000000000006,-23.799999999999997 58,-34" fill="none" stroke="var(--plant-line, #2f4a2a)" stroke-width="3.2" stroke-linecap="round"/><path d="M0,0 C11.600000000000001,-17 46.400000000000006,-23.799999999999997 58,-34" fill="none" stroke="var(--plant-petal, #fdfdf8)" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="58" cy="-34" rx="8" ry="5.5" transform="rotate(59.62087398863166 58 -34)" fill="var(--plant-anther, #f2c230)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.5"/>
+        <circle cx="-34" cy="-64" r="22" fill="transparent" class="hit"/>
+      </g>
+    </g>
+    <g data-part="emi">
+      <g transform="translate(450,205)">
+        <path d="M-3,-2 L-3,-48 L3,-48 L3,-2 Z" fill="var(--plant-pistil, #8fcf5f)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.5"/>
+        <ellipse cx="0" cy="-8" rx="11" ry="12" fill="var(--plant-pistil, #8fcf5f)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.8"/>
+        <circle cx="0" cy="-53" r="7" fill="var(--plant-pistil, #8fcf5f)" stroke="var(--plant-line, #2f4a2a)" stroke-width="1.8"/>
+        <circle cx="0" cy="-30" r="22" fill="transparent" class="hit"/>
+      </g>
+    </g>
+  </g>
+  <circle cx="450" cy="150" r="120" fill="none" stroke="var(--plant-zoom-ring, #5d6b57)" stroke-width="3"/>
+</g>
+<g id="zoom-ilmarako">
+  <clipPath id="clipS"><circle cx="450" cy="735" r="118"/></clipPath>
+  <circle cx="450" cy="735" r="118" fill="var(--plant-zoom-bg, #f1ebd8)"/>
+  <g clip-path="url(#clipS)"><ellipse cx="360" cy="665" rx="34" ry="26" transform="rotate(-20 360 665)" fill="var(--plant-cell, #e3dcc2)" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.6"/><ellipse cx="410" cy="640" rx="34" ry="26" transform="rotate(-15 410 640)" fill="var(--plant-cell, #e3dcc2)" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.6"/><ellipse cx="480" cy="637" rx="34" ry="26" transform="rotate(-8 480 637)" fill="var(--plant-cell, #e3dcc2)" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.6"/><ellipse cx="535" cy="665" rx="34" ry="26" transform="rotate(25 535 665)" fill="var(--plant-cell, #e3dcc2)" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.6"/><ellipse cx="350" cy="725" rx="34" ry="26" transform="rotate(-30 350 725)" fill="var(--plant-cell, #e3dcc2)" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.6"/><ellipse cx="550" cy="730" rx="34" ry="26" transform="rotate(15 550 730)" fill="var(--plant-cell, #e3dcc2)" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.6"/><ellipse cx="360" cy="795" rx="34" ry="26" transform="rotate(-10 360 795)" fill="var(--plant-cell, #e3dcc2)" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.6"/><ellipse cx="545" cy="797" rx="34" ry="26" transform="rotate(27 545 797)" fill="var(--plant-cell, #e3dcc2)" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.6"/><ellipse cx="415" cy="830" rx="34" ry="26" transform="rotate(-10 415 830)" fill="var(--plant-cell, #e3dcc2)" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.6"/><ellipse cx="490" cy="833" rx="34" ry="26" transform="rotate(18 490 833)" fill="var(--plant-cell, #e3dcc2)" stroke="var(--plant-petal-line, #b9c2b0)" stroke-width="1.6"/></g>
+  <g data-part="ilmarako">
+    <path d="M382,735 C390,673 510,673 518,735 C494,715 406,715 382,735 Z" fill="var(--plant-guard, #5fae52)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M382,735 C390,797 510,797 518,735 C494,755 406,755 382,735 Z" fill="var(--plant-guard, #5fae52)" stroke="var(--plant-line, #2f4a2a)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M382,735 C406,715 494,715 518,735 C494,755 406,755 382,735 Z" fill="var(--plant-slit, #2b3d2a)"/>
+    <circle cx="400" cy="705" r="4.2" fill="var(--plant-leaf-dark, #4c8a3a)"/><circle cx="420" cy="697" r="4.2" fill="var(--plant-leaf-dark, #4c8a3a)"/><circle cx="442" cy="694" r="4.2" fill="var(--plant-leaf-dark, #4c8a3a)"/><circle cx="464" cy="694" r="4.2" fill="var(--plant-leaf-dark, #4c8a3a)"/><circle cx="486" cy="697" r="4.2" fill="var(--plant-leaf-dark, #4c8a3a)"/><circle cx="502" cy="705" r="4.2" fill="var(--plant-leaf-dark, #4c8a3a)"/><circle cx="400" cy="765" r="4.2" fill="var(--plant-leaf-dark, #4c8a3a)"/><circle cx="420" cy="773" r="4.2" fill="var(--plant-leaf-dark, #4c8a3a)"/><circle cx="442" cy="776" r="4.2" fill="var(--plant-leaf-dark, #4c8a3a)"/><circle cx="464" cy="776" r="4.2" fill="var(--plant-leaf-dark, #4c8a3a)"/><circle cx="486" cy="773" r="4.2" fill="var(--plant-leaf-dark, #4c8a3a)"/><circle cx="502" cy="765" r="4.2" fill="var(--plant-leaf-dark, #4c8a3a)"/>
+    <circle cx="450" cy="735" r="22" fill="transparent" class="hit"/>
+  </g>
+  <circle cx="450" cy="735" r="118" fill="none" stroke="var(--plant-zoom-ring, #5d6b57)" stroke-width="3"/>
+</g>
+</svg>
