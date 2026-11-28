@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { topics } from '../data/topics';
-import { playCorrect, setSoundEnabled, soundEnabled } from './sound';
+import { audioState, playCorrect, setSoundEnabled, soundEnabled } from './sound';
 import type { TopicId } from '../types';
 import type { GameState } from '../engine/storage';
 
@@ -24,7 +24,10 @@ export function Home({ state, counts, mastered, total, mistakeCount, onMix, onTo
     setSoundEnabled(on);
     setSound(on);
     if (on) playCorrect(1); // esimerkkiääni
+    // Väliaikainen diagnostiikka iOS-ääniongelmaan: näytetään äänilähteen tila hetken päästä.
+    window.setTimeout(() => setAudioInfo(audioState()), 600);
   };
+  const [audioInfo, setAudioInfo] = useState('');
   return (
     <div className="screen">
       <h1>🐟 Biologian kertauspeli</h1>
@@ -69,7 +72,7 @@ export function Home({ state, counts, mastered, total, mistakeCount, onMix, onTo
         <button className="link" onClick={onCredits}>Kuvien tekijät</button>
         <button className="link" onClick={onReset}>Nollaa edistyminen</button>
       </footer>
-      <p className="muted version">versio {__VERSION__}</p>
+      <p className="muted version">versio {__VERSION__}{audioInfo ? ` · ääni: ${audioInfo}` : ''}</p>
     </div>
   );
 }

@@ -59,33 +59,46 @@ function tone(ac: AudioContext, freq: number, start: number, dur: number, vol = 
   osc.stop(start + dur + 0.02);
 }
 
-/** Kilahdus oikeasta vastauksesta; sävel nousee putken mukana (max +7 puolisäveltä). */
-export function playCorrect(streak: number): void {
+/** Ajoittaa äänen vasta, kun AudioContext on käynnissä: iOS:llä herätys kestää hetken,
+ *  ja sinä aikana currentTime seisoo – heti ajoitetut sävelet ehtisivät vanhentua. */
+function play(fn: (ac: AudioContext, t: number) => void): void {
   const ac = audio();
   if (!ac) return;
-  const shift = Math.pow(2, Math.min(Math.max(streak - 1, 0), 7) / 12);
-  const t = ac.currentTime;
+  const run = () => fn(ac, ac.currentTime + 0.03);
+  if (ac.state === 'running') run();
+  else ac.resume().then(run, () => {});
+}
+
+/** Äänilähteen tila diagnostiikkaa varten. */
+export function audioState(): string {
+  return ctx ? ctx.state : 'ei luotu';
+}
+
+const streakShift = (streak: number) => Math.pow(2, Math.min(Math.max(streak - 1, 0), 7) / 12);
+
+/** Kilahdus oikeasta vastauksesta; sävel nousee putken mukana (max +7 puolisäveltä). */
+export function playCorrect(streak: number): void {
+  const shift = streakShift(streak);
+  play((ac, t) => {
   tone(ac, 784 * shift, t, 0.18);          // G5
   tone(ac, 1175 * shift, t + 0.08, 0.35);  // D6
   tone(ac, 2350 * shift, t + 0.08, 0.25, 0.04, 'triangle'); // kimallus
+  });
 }
 
 /** Pieni fanfaari täydelle kierrokselle. */
 export function playFanfare(): void {
-  const ac = audio();
-  if (!ac) return;
-  const t = ac.currentTime + 0.05;
-  const notes = [523, 659, 784, 1047, 784, 1047, 1319];
-  notes.forEach((f, i) => tone(ac, f, t + i * 0.11, i === notes.length - 1 ? 0.7 : 0.16, 0.16, 'triangle'));
-  tone(ac, 262, t + 0.66, 0.7, 0.1, 'sine');
+  play((ac, t) => {
+    const notes = [523, 659, 784, 1047, 784, 1047, 1319];
+    notes.forEach((f, i) => tone(ac, f, t + i * 0.11, i === notes.length - 1 ? 0.7 : 0.16, 0.16, 'triangle'));
+    tone(ac, 262, t + 0.66, 0.7, 0.1, 'sine');
+  });
 }
 
 /** "Blub blub" – kaksi kuplaa: sinisävel, jonka korkeus pyyhkäisee nopeasti ylös. */
 export function playBlub(streak: number): void {
-  const ac = audio();
-  if (!ac) return;
-  const shift = Math.pow(2, Math.min(Math.max(streak - 1, 0), 7) / 12);
-  const t = ac.currentTime;
+  const shift = streakShift(streak);
+  play((ac, t) => {
   const bubble = (start: number, from: number, to: number, dur: number, vol: number) => {
     const osc = ac.createOscillator();
     const gain = ac.createGain();
@@ -102,4 +115,5 @@ export function playBlub(streak: number): void {
   bubble(t, 260, 900, 0.09, 0.28);
   bubble(t + 0.13, 320, 1150, 0.1, 0.24);
   bubble(t + 0.24, 500, 1600, 0.06, 0.1);
+  });
 }
