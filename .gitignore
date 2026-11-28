@@ -1,5 +1,19 @@
 node_modules
 dist
+dev-dist
+coverage
+
+# Kirjan sivukuvat: tekijänoikeussuojattuja, ei koskaan repoon
 lahteet/
-.DS_Store
+
+# Ympäristö ja paikalliset asetukset
+.env
+.env.*
 *.local
+.vscode/
+.idea/
+.claude/
+
+# Lokit ja käyttöjärjestelmä
+*.log
+.DS_Store

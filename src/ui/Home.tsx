@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { topics } from '../data/topics';
+import { playCorrect, setSoundEnabled, soundEnabled } from './sound';
 import type { TopicId } from '../types';
 import type { GameState } from '../engine/storage';
 
@@ -7,7 +9,7 @@ interface Props {
   counts: Record<string, number>;
   total: number;
   mistakeCount: number;
-  onMix: () => void;
+  onMix: (n: number) => void;
   onTopic: (t: TopicId) => void;
   onMistakes: () => void;
   onCredits: () => void;
@@ -15,11 +17,25 @@ interface Props {
 }
 
 export function Home({ state, counts, total, mistakeCount, onMix, onTopic, onMistakes, onCredits, onReset }: Props) {
+  const [sound, setSound] = useState(soundEnabled);
+  const toggleSound = () => {
+    const on = !sound;
+    setSoundEnabled(on);
+    setSound(on);
+    if (on) playCorrect(1); // esimerkkiääni
+  };
   return (
     <div className="screen">
       <h1>🐟 Biologian kertauspeli</h1>
       <div className="actions">
-        <button className="btn btn-primary btn-big" disabled={total === 0} onClick={onMix}>Sekoitus</button>
+        <div className="mix-row">
+          <button className="btn btn-primary btn-big" disabled={total === 0} onClick={() => onMix(12)}>
+            Sekoitus<span className="btn-sub">12 kysymystä</span>
+          </button>
+          <button className="btn btn-primary btn-big" disabled={total === 0} onClick={() => onMix(25)}>
+            Pitkä sekoitus<span className="btn-sub">25 kysymystä</span>
+          </button>
+        </div>
         <button className="btn" disabled={mistakeCount === 0} onClick={onMistakes}>Kertaa virheet ({mistakeCount})</button>
       </div>
       <h2>Aiheet</h2>
@@ -46,6 +62,7 @@ export function Home({ state, counts, total, mistakeCount, onMix, onTopic, onMis
         })}
       </div>
       <footer className="footer-links">
+        <button className="link" onClick={toggleSound} aria-pressed={sound}>{sound ? '🔊 Äänet päällä' : '🔇 Äänet pois'}</button>
         <button className="link" onClick={onCredits}>Kuvien tekijät</button>
         <button className="link" onClick={onReset}>Nollaa edistyminen</button>
       </footer>

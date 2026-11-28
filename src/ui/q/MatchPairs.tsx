@@ -35,6 +35,29 @@ export function MatchPairs({ q, onAnswer }: Props) {
     }
   };
 
+  if (done) {
+    // Valmis: näytetään parit riveittäin, jotta yhteenkuuluvat näkyvät vierekkäin.
+    return (
+      <div className="question">
+        <h2 className="prompt">{q.prompt}</h2>
+        <p className="muted">
+          {mistakes === 0 ? 'Kaikki parit oikein ilman virheitä!'
+            : mistakes === 1 ? 'Yksi virhe – se sallitaan.'
+            : `Virheitä ${mistakes}. Tehtävä menee oikein, jos virheitä on enintään 1.`}
+        </p>
+        <ul className="match-result">
+          {left.map(i => (
+            <li key={i} className="choice is-correct">
+              <strong>{pairs[i]![0]}</strong>
+              <span aria-hidden="true"> → </span>
+              <span>{pairs[i]![1]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   return (
     <div className="question">
       <h2 className="prompt">{q.prompt}</h2>

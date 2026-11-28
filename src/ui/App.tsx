@@ -8,16 +8,24 @@ import { Home } from './Home';
 import { Round } from './Round';
 import { Result } from './Result';
 import { Credits } from './Credits';
+import { playBlub, playCorrect, playFanfare } from './sound';
 
-type Kind = { type: 'mix' } | { type: 'topic'; topic: TopicId } | { type: 'mistakes' };
+type Kind = { type: 'mix'; n: number } | { type: 'topic'; topic: TopicId } | { type: 'mistakes' };
 type Screen = 'home' | 'round' | 'result' | 'credits';
 
 export function App() {
   const all = useMemo(() => buildBank(), []);
   const [game, setGame] = useState(load);
-  const [screen, setScreen] = useState<Screen>('home');
-  const [kind, setKind] = useState<Kind>({ type: 'mix' });
-  const [session, setSession] = useState<SessionState | null>(null);
+  // Kehitystilan oikotie juhlanäkymän testaamiseen: http://localhost:5173/kalapeli/?juhla
+  const demoParty = import.meta.env.DEV && new URLSearchParams(location.search).has('juhla');
+  const [screen, setScreen] = useState<Screen>(demoParty ? 'result' : 'home');
+  const [kind, setKind] = useState<Kind>({ type: 'mix', n: 12 });
+  const [session, setSession] = useState<SessionState | null>(() => {
+    if (!demoParty) return null;
+    let s = startSession(all.slice(0, 12));
+    for (let i = 0; i < 12; i++) s = sessionReducer(sessionReducer(s, { type: 'answer', correct: true }), { type: 'next' });
+    return s;
+  });
   const [newRecord, setNewRecord] = useState(false);
 
   const counts = useMemo(() => {
@@ -30,7 +38,7 @@ export function App() {
     const picked =
       k.type === 'mistakes' ? pickMistakesRound(all, game)
       : k.type === 'topic' ? pickForRound(all, game, 12, [k.topic])
-      : pickForRound(all, game, 12);
+      : pickForRound(all, game, k.n);
     if (picked.length === 0) return;
     setKind(k);
     setSession(startSession(freshRound(picked)));
@@ -38,13 +46,23 @@ export function App() {
     setScreen('round');
   };
 
-  const answer = (correct: boolean) => setSession(s => (s ? sessionReducer(s, { type: 'answer', correct }) : s));
+  const answer = (correct: boolean) => {
+    if (!session || session.phase !== 'question') return;
+    // Ääni soitetaan suoraan napautuksen käsittelijästä (iOS vaatii tämän).
+    if (correct) {
+      const topic = session.questions[session.index]?.topic;
+      const fishy = topic === 'kalat' || topic === 'kalalajit' || topic === 'kalan_osat';
+      (fishy ? playBlub : playCorrect)(session.streak + 1);
+    }
+    setSession(sessionReducer(session, { type: 'answer', correct }));
+  };
 
   const next = () => {
     if (!session) return;
     const s = sessionReducer(session, { type: 'next' });
     setSession(s);
     if (s.phase === 'result') {
+      if (s.answers.length > 0 && s.answers.every(a => a.correct)) playFanfare();
       const updated = applyRound(game, s.questions, s.answers, s.bestStreak);
       setNewRecord(s.bestStreak > game.bestStreak);
       setGame(updated);
@@ -70,7 +88,7 @@ export function App() {
           counts={counts}
           total={all.length}
           mistakeCount={mistakes(all, game).length}
-          onMix={() => start({ type: 'mix' })}
+          onMix={n => start({ type: 'mix', n })}
           onTopic={t => start({ type: 'topic', topic: t })}
           onMistakes={() => start({ type: 'mistakes' })}
           onCredits={() => setScreen('credits')}

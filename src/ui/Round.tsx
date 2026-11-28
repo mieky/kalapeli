@@ -25,7 +25,7 @@ export function correctAnswerText(q: Question): string {
     case 'diagramTap':
       return diagrams.find(d => d.id === q.diagramId)?.parts.find(p => p.id === q.partId)?.name ?? q.partId;
     case 'match':
-      return 'Oikeat parit näkyvät yllä.';
+      return 'Parit näkyvät yllä.';
     case 'order':
       return 'Katso oikea järjestys yllä.';
   }

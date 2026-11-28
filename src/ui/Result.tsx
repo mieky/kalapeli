@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { correctCount, wrongQuestions, type SessionState } from '../engine/session';
+import { Confetti, PerfectBanner } from './Celebration';
+import { playFanfare } from './sound';
 import { correctAnswerText } from './Round';
 import type { Question } from '../types';
 
@@ -19,9 +22,12 @@ interface Props { session: SessionState; newRecord: boolean; onAgain: () => void
 export function Result({ session, newRecord, onAgain, onHome }: Props) {
   const wrong = wrongQuestions(session);
   const total = session.questions.length;
+  const perfect = total > 0 && wrong.length === 0;
+  const [burst, setBurst] = useState(0);
   return (
     <div className="screen">
-      <h1>Kierros valmis</h1>
+      {perfect && <Confetti burstKey={burst} />}
+      {perfect ? <PerfectBanner onMore={() => { playFanfare(); setBurst(b => b + 1); }} /> : <h1>Kierros valmis</h1>}
       <div className="card result-card">
         <div className="big-score">⭐ {session.score}</div>
         <p>Oikein {correctCount(session)}/{total}</p>
