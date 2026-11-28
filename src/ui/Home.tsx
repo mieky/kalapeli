@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { topics } from '../data/topics';
+import { chapters, topics } from '../data/topics';
 import { playCorrect, setSoundEnabled, soundEnabled } from './sound';
 import type { TopicId } from '../types';
 import type { GameState } from '../engine/storage';
@@ -40,9 +40,11 @@ export function Home({ state, counts, mastered, total, mistakeCount, onMix, onTo
         </div>
         <button className="btn" disabled={mistakeCount === 0} onClick={onMistakes}>Kertaa virheet ({mistakeCount})</button>
       </div>
-      <h2>Aiheet</h2>
+      {chapters.map(ch => (
+      <section key={ch.n} className="chapter">
+      <h2 className="chapter-title">Luku {ch.n} <span className="chapter-pages">{ch.pages}</span></h2>
       <div className="topics">
-        {topics.map(t => {
+        {topics.filter(t => t.chapter === ch.n).map(t => {
           const n = counts[t.id] ?? 0;
           const s = state.stats[t.id];
           // Mastery: share of the topic's questions whose latest answer was correct (Leitner box ≥ 2).
@@ -52,7 +54,7 @@ export function Home({ state, counts, mastered, total, mistakeCount, onMix, onTo
               <span className="topic-emoji" aria-hidden>{t.emoji}</span>
               <span className="topic-main">
                 <span className="topic-title">{t.title}</span>
-                <span className="muted">{t.pages}{n === 0 ? ' · tulossa' : ` · osattu ${mastered[t.id] ?? 0}/${n}`}</span>
+                <span className="muted">{n === 0 ? 'tulossa' : `${mastered[t.id] ?? 0}/${n} osattu`}</span>
                 {n > 0 ? (
                   <span className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Osaaminen">
                     <span className="bar-fill" style={{ width: `${pct}%` }} />
@@ -64,6 +66,8 @@ export function Home({ state, counts, mastered, total, mistakeCount, onMix, onTo
           );
         })}
       </div>
+      </section>
+      ))}
       <footer className="footer-links">
         <button className="link" onClick={toggleSound} aria-pressed={sound}>{sound ? '🔊' : '🔇'} Äänet</button>
         <button className="link" onClick={onCredits}>Kuvien tekijät</button>

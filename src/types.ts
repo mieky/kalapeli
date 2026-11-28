@@ -1,6 +1,6 @@
 export type TopicId = 'lisaantyminen' | 'evoluutio' | 'kasvit' | 'kalat' | 'kalalajit' | 'kalan_osat' | 'kasvin_osat';
 
-export interface Topic { id: TopicId; title: string; emoji: string; pages: string; }
+export interface Topic { id: TopicId; title: string; emoji: string; pages: string; chapter: number; }
 
 interface Base {
   id: string;            // unique and stable, e.g. 'lis-012'

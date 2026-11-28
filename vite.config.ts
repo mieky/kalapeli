@@ -28,8 +28,8 @@ export default defineConfig({
         display: 'standalone',
         start_url: '/kalapeli/',
         scope: '/kalapeli/',
-        background_color: '#f4f7f6',
-        theme_color: '#1f6f66',
+        background_color: '#e6eff3',
+        theme_color: '#18465f',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
