@@ -1,3 +1,316 @@
 import type { StaticQuestion } from '../types';
 
-export const questions: StaticQuestion[] = [];
+export const questions: StaticQuestion[] = [
+  // --- Monivalinnat ---
+  {
+    id: 'kal-001', topic: 'kalat', page: 96, type: 'mc',
+    prompt: 'Mikä tekee kaloista selkärankaisia?',
+    choices: ['Niillä on sisäinen tukiranka, joka on luuta tai rustoa', 'Niillä on kova kuori ulkopuolella', 'Ne elävät vedessä', 'Ne hengittävät kiduksilla'],
+    explain: 'Selkärankaisilla on sisäinen tukiranka. Kaloilla se on luuta tai rustoa.',
+  },
+  {
+    id: 'kal-002', topic: 'kalat', page: 96, type: 'mc',
+    prompt: 'Mitkä kalat ovat rustokaloja?',
+    choices: ['Hait ja rauskut', 'Ahven ja kuha', 'Lohi ja siika', 'Made ja kampela'],
+    explain: 'Rustokaloihin kuuluvat hait ja rauskut. Kaikki muut kalat ovat luukaloja.',
+  },
+  {
+    id: 'kal-003', topic: 'kalat', page: 96, type: 'mc',
+    prompt: 'Kumpi merihevosen vanhemmista kantaa hedelmöittyneitä munia?',
+    choices: ['Uros ihotaskussaan', 'Naaras ihotaskussaan', 'Uros suussaan', 'Molemmat vuorotellen'],
+    explain: 'Merihevosen uros kantaa munia ihotaskussa ja pusertaa valmiit poikaset ulos.',
+  },
+  {
+    id: 'kal-004', topic: 'kalat', page: 96, type: 'mc',
+    prompt: 'Kuinka monta poikasta merihevosen uros voi saada kerralla?',
+    choices: ['Jopa 2 000', 'Aina vain yhden', 'Noin 20', 'Noin 50'],
+    explain: 'Kerralla poikasia voi syntyä jopa 2 000, ja pienet merihevoset joutuvat heti pärjäämään itse.',
+  },
+  {
+    id: 'kal-005', topic: 'kalat', page: 97, type: 'mc',
+    prompt: 'Mihin lima kalan iholla auttaa?',
+    choices: ['Se suojaa taudinaiheuttajilta ja vähentää veden vastusta', 'Se auttaa kalaa hengittämään', 'Se lämmittää kalaa talvella', 'Se kertoo kalan iän'],
+    explain: 'Lima suojaa kalaa esimerkiksi taudeilta ja auttaa kalaa liukumaan vedessä.',
+  },
+  {
+    id: 'kal-006', topic: 'kalat', page: 97, type: 'mc',
+    prompt: 'Mitä tapahtuu, kun kalan uimarakko on täynnä kaasua?',
+    choices: ['Kala nousee lähemmäksi pintaa', 'Kala vajoaa syvemmälle', 'Kala ei pysty enää hengittämään', 'Kala alkaa kutea'],
+    explain: 'Uimarakko toimii kuin ilmapallo. Kun se on täynnä, kala nousee, ja kun se tyhjenee, kala vajoaa.',
+  },
+  {
+    id: 'kal-007', topic: 'kalat', page: 97, type: 'mc',
+    prompt: 'Mikä kalan osa säätelee uimasyvyyttä?',
+    choices: ['Uimarakko', 'Kylkiviiva', 'Maksa', 'Peräevä'],
+    explain: 'Uimarakon kaasumäärää muuttamalla kala säätelee, kuinka syvällä se uiskentelee.',
+  },
+  {
+    id: 'kal-008', topic: 'kalat', page: 97, type: 'mc',
+    prompt: 'Millainen rengas kalan suomuun syntyy kesällä?',
+    choices: ['Leveä ja vaalea', 'Kapea ja tumma', 'Punainen', 'Mitään rengasta ei synny'],
+    explain: 'Kesällä kala kasvaa nopeammin, joten suomuun tulee laaja, vaalea rengas. Talvirengas on kapea ja tumma.',
+  },
+  {
+    id: 'kal-009', topic: 'kalat', page: 98, type: 'mc',
+    prompt: 'Miten kidukset toimivat kalan hengityselimenä?',
+    choices: ['Happi siirtyy vedestä kidusten verisuoniin', 'Ne imevät ilmaa pinnalta', 'Ne varastoivat kaasua uimista varten', 'Ne siivilöivät ravintoa vedestä'],
+    explain: 'Vesi virtaa kidusten yli ja happi siirtyy verisuoniin. Hiilidioksidi poistuu kidusten kautta veteen.',
+  },
+  {
+    id: 'kal-010', topic: 'kalat', page: 98, type: 'mc',
+    prompt: 'Mitä kala aistii kylkiviivalla?',
+    choices: ['Veden paineaaltoja, joiden avulla se huomaa esteet ja muut kalat', 'Veden makua', 'Veden lämpötilaa', 'Valon määrää'],
+    explain: 'Kylkiviiva on vain kaloilla oleva aisti, joka reagoi veden paineaaltoihin.',
+  },
+  {
+    id: 'kal-011', topic: 'kalat', page: 98, type: 'mc',
+    prompt: 'Mihin haiden sähköaisti auttaa?',
+    choices: ['Se tunnistaa muiden eläinten ympärilleen muodostaman sähkökentän, esimerkiksi pohjaan piiloutuneen saaliin', 'Se auttaa sukeltamaan syvemmälle', 'Se säätelee hain uimasyvyyttä', 'Se havaitsee valon määrän vedessä'],
+    explain: 'Hai voi sähköaistin avulla löytää saaliin, vaikka se piiloutuisi pohjaan.',
+  },
+  {
+    id: 'kal-012', topic: 'kalat', page: 99, type: 'mc',
+    prompt: 'Mikä näistä kaloista on planktoninsyöjä?',
+    choices: ['Muikku', 'Hauki', 'Made', 'Kampela'],
+    explain: 'Suomalaisista kaloista muikku ja siika ovat planktoninsyöjiä. Hauki on peto.',
+  },
+  {
+    id: 'kal-013', topic: 'kalat', page: 99, type: 'mc',
+    prompt: 'Miten muikun suun muoto sopii sen ravinnonhankintaan?',
+    choices: ['Suu on ylöspäin, ja muikku siivilöi vedestä planktonia', 'Suu on alaspäin, ja muikku poimii pohjalta toukkia', 'Suu on torvimainen, ja muikku imee pohjaeläimiä', 'Suu on täynnä piikkimäisiä hampaita'],
+    explain: 'Ylöspäin suuntautunut suu sopii planktonin siivilöimiseen vedestä.',
+  },
+  {
+    id: 'kal-014', topic: 'kalat', page: 99, type: 'mc',
+    prompt: 'Mitä siika syö, ja mikä sen suun muoto on?',
+    choices: ['Hyönteistoukkia, ja sen suu on alaspäin', 'Planktonia, ja sen suu on ylöspäin', 'Muita kaloja, ja sillä on piikkimäiset hampaat', 'Pohjaeläimiä, ja sen suu on torvimainen'],
+    explain: 'Siian suu osoittaa alaspäin, ja sillä on helppo saalistaa esimerkiksi hyönteistoukkia.',
+  },
+  {
+    id: 'kal-015', topic: 'kalat', page: 99, type: 'mc',
+    prompt: 'Millainen suu lahnalla on ja mihin se sopii?',
+    choices: ['Venyvä torvimainen suu, jolla pyydystää pohjalla eläviä selkärangattomia', 'Ylöspäin oleva suu planktonin siivilöintiin', 'Suuri suu ja piikkimäiset hampaat kalojen pyydystämiseen', 'Viiksisäikeellä varustettu suu pimeässä saalistamiseen'],
+    explain: 'Lahnan suu venyy torvimaiseksi, ja sillä se hakee ruokaa pohjasta.',
+  },
+  {
+    id: 'kal-016', topic: 'kalat', page: 99, type: 'mc',
+    prompt: 'Mikä auttaa madetta löytämään saaliin pimeässä pohjalla?',
+    choices: ['Leuassa oleva viiksisäie', 'Sähköaisti', 'Ylöspäin suuntautunut suu', 'Kirkas väritys'],
+    explain: 'Made tunnustelee viiksisäikeellään ja löytää saaliin pimeässäkin.',
+  },
+  {
+    id: 'kal-017', topic: 'kalat', page: 99, type: 'mc',
+    prompt: 'Miksi hauen suussa on paljon piikkimäisiä hampaita?',
+    choices: ['Niillä saalis tarttuu helposti kiinni', 'Niillä se siivilöi planktonia', 'Niillä se raapii pohjaa', 'Niillä se pelottelee muut parven kalat pois'],
+    explain: 'Hauki on peto. Terävät hampaat auttavat pitämään saaliin kiinni.',
+  },
+  {
+    id: 'kal-018', topic: 'kalat', page: 99, type: 'mc',
+    prompt: 'Miksi monet kalalajit uivat parvessa?',
+    choices: ['Pedon on vaikeampi hahmottaa yksittäistä kalaa isossa parvessa', 'Parvessa kalat kutevat helpommin', 'Parvessa kalat jaksavat uida nopeammin', 'Parvi löytää helpommin planktonia'],
+    explain: 'Parvessa on turvallisempaa. Petokalat liikkuvat usein yksin ja väijyvät saalista.',
+  },
+  {
+    id: 'kal-019', topic: 'kalat', page: 100, type: 'mc',
+    prompt: 'Mitä kalan maiti on?',
+    choices: ['Koiraan siittiösoluja sisältävää nestettä', 'Naaraan munasoluja', 'Kalanpoikasen ruoka', 'Limakerros kalan iholla'],
+    explain: 'Maiti sisältää siittiösoluja ja mäti naaraan munasoluja.',
+  },
+  {
+    id: 'kal-020', topic: 'kalat', page: 100, type: 'mc',
+    prompt: 'Mistä kuoriutuneet kalanpoikaset saavat aluksi ravintonsa?',
+    choices: ['Vatsansa alla olevasta ruskuaispussista', 'Planktonista', 'Emon antamasta maidosta', 'Pohjan hyönteistoukista'],
+    explain: 'Ruskuaispussi riittää ravinnoksi, kunnes poikaset ovat kehittyneet ja pystyvät syömään planktonia.',
+  },
+  {
+    id: 'kal-021', topic: 'kalat', page: 101, type: 'mc',
+    prompt: 'Miksi vesivoimalat ovat vähentäneet lohikalojen määrää Suomessa?',
+    choices: ['Voimalat tukkivat vaellusreitin, eivätkä kalat pääse nousemaan syntymäjokeensa kutemaan', 'Voimalat lämmittävät veden liian kuumaksi', 'Voimalat tappavat kaikki planktonit', 'Voimalat estävät kaloja syömästä planktonia'],
+    explain: 'Lohikalat nousevat jokiin kutemaan, mutta voimalat estävät reitin.',
+  },
+  {
+    id: 'kal-022', topic: 'kalat', page: 105, type: 'mc',
+    prompt: 'Minne ankeriaat vaeltavat lisääntymään?',
+    choices: ['Sargassomerelle', 'Pohjanmerelle', 'Välimerelle', 'Itämeren pohjaan'],
+    explain: 'Sukukypsät ankeriaat vaeltavat Atlantin Sargassomerelle ja kuolevat kudun jälkeen.',
+  },
+  {
+    id: 'kal-023', topic: 'kalat', page: 105, type: 'mc',
+    prompt: 'Mitä lasiankerias tarkoittaa?',
+    choices: ['Läpinäkyväksi kehittynyttä ankeriaan toukkaa', 'Täysikasvuista ankeriasta', 'Ankeriaan munaa', 'Ankeriasta, joka elää lasikirkkaassa vedessä'],
+    explain: 'Golfvirran kuljettamat ankeriaantoukat kehittyvät läpinäkyviksi ja niitä kutsutaan lasiankeriaiksi.',
+  },
+
+  // --- Tosi/epätosi ---
+  {
+    id: 'kal-024', topic: 'kalat', page: 96, type: 'tf',
+    statement: 'Kaikki kalat ovat vaihtolämpöisiä.',
+    answer: true,
+    explain: 'Kirjan mukaan kaikki kalat ovat vaihtolämpöisiä.',
+  },
+  {
+    id: 'kal-025', topic: 'kalat', page: 96, type: 'tf',
+    statement: 'Merihevosen naaras kantaa hedelmöittyneitä munia ihotaskussaan.',
+    answer: false,
+    explain: 'Munia kantaa uros, joka lopulta pusertaa valmiit poikaset ulos.',
+  },
+  {
+    id: 'kal-026', topic: 'kalat', page: 96, type: 'tf',
+    statement: 'Rustokalat kehittyivät ennen luukaloja.',
+    answer: true,
+    explain: 'Tukirangan kehityttyä ensin ilmestyivät rustokalat ja niiden jälkeen luukalat.',
+  },
+  {
+    id: 'kal-027', topic: 'kalat', page: 97, type: 'tf',
+    statement: 'Useimpien kalojen sukkulamainen, sivuilta litistynyt vartalo vähentää veden vastusta.',
+    answer: true,
+    explain: 'Muoto vähentää veden vastusta ja säästää kalan energiaa uidessa.',
+  },
+  {
+    id: 'kal-028', topic: 'kalat', page: 97, type: 'tf',
+    statement: 'Rasvaevä on kaikilla kaloilla.',
+    answer: false,
+    explain: 'Rasvaevä on vain lohikaloilla.',
+  },
+  {
+    id: 'kal-029', topic: 'kalat', page: 97, type: 'tf',
+    statement: 'Kalan suomun leveästä vaaleasta renkaasta näkee, että se on kasvanut nopeasti kesällä.',
+    answer: true,
+    explain: 'Kesällä kala kasvaa nopeammin, ja talvella suomuun jää tumma, kapea rengas. Renkaista voi laskea kalan iän.',
+  },
+  {
+    id: 'kal-030', topic: 'kalat', page: 98, type: 'tf',
+    statement: 'Kalat kuulevat huonosti, koska niillä ei ole korvalehtiä.',
+    answer: false,
+    explain: 'Vaikka korvalehtiä ei ole, kalojen kuulo on hyvä. Siksi kalastajan kannattaa olla hiljaa.',
+  },
+  {
+    id: 'kal-031', topic: 'kalat', page: 98, type: 'tf',
+    statement: 'Mitä punaisemmat kalan kidukset ovat, sitä tuoreempi kala on.',
+    answer: true,
+    explain: 'Pyydystetyn kalan tuoreuden voi arvioida kiduksista.',
+  },
+  {
+    id: 'kal-032', topic: 'kalat', page: 99, type: 'tf',
+    statement: 'Kaikki kalat käyttävät poikasvaiheessa ravintonaan planktonia.',
+    answer: true,
+    explain: 'Poikasena kaikki kalat syövät planktonia, mutta aikuisena vain pieni osa pysyy planktoninsyöjänä.',
+  },
+  {
+    id: 'kal-033', topic: 'kalat', page: 99, type: 'tf',
+    statement: 'Suurin osa kaloista on planktoninsyöjiä.',
+    answer: false,
+    explain: 'Suurin osa kaloista on petoja eli syö muita eläimiä. Planktoninsyöjiä ovat esimerkiksi muikku ja siika.',
+  },
+  {
+    id: 'kal-034', topic: 'kalat', page: 100, type: 'tf',
+    statement: 'Kudussa koiras laskee ensin mätimunat, ja naaras päästää maitinsa niiden päälle.',
+    answer: false,
+    explain: 'Asia on päinvastoin. Naaras laskee ensin mätimunat, ja koiras laskee maitinsa niiden päälle.',
+  },
+  {
+    id: 'kal-035', topic: 'kalat', page: 100, type: 'tf',
+    statement: 'Hait ja miljoonakalat ovat esimerkkejä kaloista, joilla on sisäinen hedelmöitys.',
+    answer: true,
+    explain: 'Useimmilla kaloilla hedelmöitys on ulkoinen, mutta joillakin kaloilla se on sisäinen.',
+  },
+  {
+    id: 'kal-036', topic: 'kalat', page: 101, type: 'tf',
+    statement: 'Kalaoppaan liikennevaloissa punainen väri tarkoittaa, että kalaa ei kannata ostaa.',
+    answer: true,
+    explain: 'Punainen väri varoittaa, että kalaa ei kannata ostaa. Vihreä tarkoittaa sitä, että kalaa kannattaa valita.',
+  },
+  {
+    id: 'kal-037', topic: 'kalat', page: 105, type: 'tf',
+    statement: 'Ankeriaat lisääntyvät Suomen järvissä.',
+    answer: false,
+    explain: 'Ankeriaat vaeltavat lisääntymään Sargassomerelle, ja ne ovat erittäin uhanalaisia.',
+  },
+
+  // --- Yhdistä parit ---
+  {
+    id: 'kal-038', topic: 'kalat', page: 99, type: 'match',
+    prompt: 'Yhdistä kala ja sen suun muoto tai ravinnonhankinta',
+    pairs: [
+      ['muikku', 'suu ylöspäin, siivilöi planktonia'],
+      ['siika', 'suu alaspäin, hyönteistoukkia'],
+      ['lahna', 'torvimainen suu, pohjan selkärangattomia'],
+      ['made', 'viiksisäie, löytää saaliin pimeässä'],
+      ['hauki', 'piikkimäiset hampaat, tarttuu saaliiseen'],
+    ],
+    explain: 'Kalan suun muoto kertoo, mitä ravintoa se käyttää.',
+  },
+  {
+    id: 'kal-039', topic: 'kalat', page: 97, type: 'match',
+    prompt: 'Yhdistä kalan osa tai aisti ja sen tehtävä',
+    pairs: [
+      ['kidukset', 'ottavat happea vedestä vereen'],
+      ['uimarakko', 'säätelee uimasyvyyttä'],
+      ['kylkiviiva', 'aistii veden paineaaltoja'],
+      ['lima', 'suojaa taudeilta ja vähentää veden vastusta'],
+      ['hain sähköaisti', 'havaitsee muiden eläinten sähkökentän'],
+    ],
+    explain: 'Jokaisella osalla ja aistilla on oma tehtävänsä kalan elämässä.',
+  },
+  {
+    id: 'kal-040', topic: 'kalat', page: 100, type: 'match',
+    prompt: 'Yhdistä käsite ja selitys',
+    pairs: [
+      ['mäti', 'naaraan munasolut'],
+      ['maiti', 'koiraan siittiöitä sisältävä neste'],
+      ['kutu', 'kalojen lisääntyminen'],
+      ['ruskuaispussi', 'poikasen ensimmäinen ravinto'],
+    ],
+    explain: 'Kudussa naaras laskee mätiä ja koiras maitia, ja poikanen elää aluksi ruskuaispussin varassa.',
+  },
+  {
+    id: 'kal-041', topic: 'kalat', page: 101, type: 'match',
+    prompt: 'Yhdistä käsite ja selitys',
+    pairs: [
+      ['uhanalaisuus', 'laji on vaarassa kuolla sukupuuttoon'],
+      ['liikakalastus', 'kalaa pyydetään enemmän kuin sitä ehtii syntyä'],
+      ['vesivoimala', 'estää lohikaloja nousemasta kutujokeen'],
+      ['punainen liikennevalo', 'kalaa ei kannata ostaa'],
+    ],
+    explain: 'Uhanalaisuuden syitä ovat esimerkiksi liikakalastus ja voimalat.',
+  },
+
+  // --- Järjestä ---
+  {
+    id: 'kal-042', topic: 'kalat', page: 100, type: 'order',
+    prompt: 'Järjestä kalan lisääntyminen vaiheittain',
+    steps: [
+      'Naaras laskee mätimunat veteen',
+      'Koiras laskee maitinsa munien päälle',
+      'Munasolut hedelmöittyvät ulkoisesti',
+      'Mädistä kuoriutuu kalanpoikasia',
+      'Poikaset saavat ravintonsa ruskuaispussista',
+      'Poikaset alkavat syödä planktonia',
+    ],
+    explain: 'Kudussa munat hedelmöittyvät vedessä, ja poikaset elävät ensin ruskuaispussin varassa.',
+  },
+  {
+    id: 'kal-043', topic: 'kalat', page: 98, type: 'order',
+    prompt: 'Järjestä kalan hengitys vaiheittain',
+    steps: [
+      'Kala ottaa vettä suuhunsa',
+      'Vesi virtaa kidusten yli ja ulos kiduskansien kautta',
+      'Happi siirtyy vedestä kidusten verisuoniin',
+      'Sydän pumppaa verta eteenpäin elimistöön',
+      'Hiilidioksidi poistuu kidusten kautta veteen',
+    ],
+    explain: 'Happi otetaan vedestä kiduksilla, ja hiilidioksidi poistuu samaa kautta.',
+  },
+  {
+    id: 'kal-044', topic: 'kalat', page: 105, type: 'order',
+    prompt: 'Järjestä ankeriaan elämänvaiheet',
+    steps: [
+      'Toukat ajelehtivat Golfvirran mukana Euroopan rannikolle',
+      'Toukat kehittyvät läpinäkyviksi lasiankeriaiksi',
+      'Lasiankeriaat nousevat jokiin',
+      'Ankerias kasvaa sukukypsäksi 8–10-vuotiaana',
+      'Aikuinen ankerias vaeltaa Sargassomerelle lisääntymään',
+    ],
+    explain: 'Ankeriaan elämä alkaa ja päättyy Sargassomerellä. Kudun jälkeen aikuiset kuolevat.',
+  },
+];
