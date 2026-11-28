@@ -1,0 +1,54 @@
+import { topics } from '../data/topics';
+import type { TopicId } from '../types';
+import type { GameState } from '../engine/storage';
+
+interface Props {
+  state: GameState;
+  counts: Record<string, number>;
+  total: number;
+  mistakeCount: number;
+  onMix: () => void;
+  onTopic: (t: TopicId) => void;
+  onMistakes: () => void;
+  onCredits: () => void;
+  onReset: () => void;
+}
+
+export function Home({ state, counts, total, mistakeCount, onMix, onTopic, onMistakes, onCredits, onReset }: Props) {
+  return (
+    <div className="screen">
+      <h1>🐟 Biologian kertauspeli</h1>
+      <div className="actions">
+        <button className="btn btn-primary btn-big" disabled={total === 0} onClick={onMix}>Sekoitus</button>
+        <button className="btn" disabled={mistakeCount === 0} onClick={onMistakes}>Kertaa virheet ({mistakeCount})</button>
+      </div>
+      <h2>Aiheet</h2>
+      <div className="topics">
+        {topics.map(t => {
+          const n = counts[t.id] ?? 0;
+          const s = state.stats[t.id];
+          const pct = s.seen > 0 ? Math.round((s.correct / s.seen) * 100) : 0;
+          return (
+            <button key={t.id} className="card topic" disabled={n === 0} onClick={() => onTopic(t.id)}>
+              <span className="topic-emoji" aria-hidden>{t.emoji}</span>
+              <span className="topic-main">
+                <span className="topic-title">{t.title}</span>
+                <span className="muted">{t.pages}{n === 0 ? ' · tulossa' : ''}</span>
+                {n > 0 ? (
+                  <span className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Osaaminen">
+                    <span className="bar-fill" style={{ width: `${pct}%` }} />
+                  </span>
+                ) : null}
+              </span>
+              {n > 0 ? <span className="pct">{s.seen > 0 ? `${pct} %` : '–'}</span> : null}
+            </button>
+          );
+        })}
+      </div>
+      <footer className="footer-links">
+        <button className="link" onClick={onCredits}>Kuvien tekijät</button>
+        <button className="link" onClick={onReset}>Nollaa edistyminen</button>
+      </footer>
+    </div>
+  );
+}
