@@ -36,9 +36,11 @@ interface Props {
   onAnswer: (correct: boolean) => void;
   onNext: () => void;
   onExit: () => void;
+  /** Kerrotaanko väärin napautetun osan nimi (ei kerrota, kun harjoitellaan juuri osia). */
+  revealWrongPart: boolean;
 }
 
-function QuestionView({ q, onAnswer }: { q: Question; onAnswer: (correct: boolean, detail?: unknown) => void }) {
+function QuestionView({ q, onAnswer, revealWrongPart }: { q: Question; onAnswer: (correct: boolean, detail?: unknown) => void; revealWrongPart: boolean }) {
   switch (q.type) {
     case 'mc':
       return (
@@ -56,11 +58,11 @@ function QuestionView({ q, onAnswer }: { q: Question; onAnswer: (correct: boolea
     case 'fishPick': return <FishPickQ q={q} onAnswer={onAnswer} />;
     case 'fishFamily': return <FishFamilyQ q={q} onAnswer={onAnswer} />;
     case 'diagramIdentify': return <DiagramIdentify q={q} onAnswer={onAnswer} />;
-    case 'diagramTap': return <DiagramTap q={q} onAnswer={onAnswer} />;
+    case 'diagramTap': return <DiagramTap q={q} onAnswer={onAnswer} revealWrong={revealWrongPart} />;
   }
 }
 
-export function Round({ session, onAnswer, onNext, onExit }: Props) {
+export function Round({ session, onAnswer, onNext, onExit, revealWrongPart }: Props) {
   const q = currentQuestion(session);
   if (!q) return null;
   const total = session.questions.length;
@@ -74,7 +76,7 @@ export function Round({ session, onAnswer, onNext, onExit }: Props) {
         <button className="icon-btn" onClick={onExit} aria-label="Lopeta kierros">✕</button>
       </header>
       <div className="bar" aria-hidden><div className="bar-fill" style={{ width: `${(session.index / total) * 100}%` }} /></div>
-      <QuestionView key={q.id + session.index} q={q} onAnswer={(c) => onAnswer(c)} />
+      <QuestionView key={q.id + session.index} q={q} onAnswer={(c) => onAnswer(c)} revealWrongPart={revealWrongPart} />
       {session.phase === 'feedback' && last ? (
         <Feedback
           key={'fb' + session.index}

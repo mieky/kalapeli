@@ -86,7 +86,12 @@ export function DiagramView({ diagramId, highlight, marks, onTap }: Props) {
         );
       })}
     </div>
-    {wide && onTap && <p className="rotate-hint muted">📱↻ Vinkki: käännä puhelin vaakaan, niin kuva on isompi.</p>}
+    {wide && onTap && (
+      <p className="rotate-hint" role="note">
+        <span className="rotate-icon" aria-hidden="true">📱</span>
+        Käännä puhelin vaakaan – kuva on silloin isompi ja pieniin osiin on helpompi osua.
+      </p>
+    )}
     </>
   );
 }

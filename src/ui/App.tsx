@@ -95,7 +95,13 @@ export function App() {
           onReset={doReset}
         />
       )}
-      {screen === 'round' && session && <Round session={session} onAnswer={answer} onNext={next} onExit={exit} />}
+      {screen === 'round' && session && <Round
+          session={session}
+          onAnswer={answer}
+          onNext={next}
+          onExit={exit}
+          revealWrongPart={!(kind.type === 'topic' && (kind.topic === 'kalan_osat' || kind.topic === 'kasvin_osat'))}
+        />}
       {screen === 'result' && session && <Result session={session} newRecord={newRecord} onAgain={() => start(kind)} onHome={() => setScreen('home')} />}
       {screen === 'credits' && <Credits onBack={() => setScreen('home')} />}
     </main>
