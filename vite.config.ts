@@ -14,7 +14,8 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // 'prompt': a new worker waits until src/ui/update.ts activates it on the home screen
+      registerType: 'prompt',
       strategies: 'generateSW',
       includeAssets: ['icons/*.png', 'icons/*.svg'],
       workbox: {

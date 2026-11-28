@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { TopicId } from '../types';
 import { buildBank, freshRound } from '../engine/bank';
 import { applyRound, mistakes, pickForRound, pickMistakesRound } from '../engine/leitner';
@@ -9,6 +9,7 @@ import { Round } from './Round';
 import { Result } from './Result';
 import { Credits } from './Credits';
 import { playBlub, playCorrect, playFanfare } from './sound';
+import { applyUpdate, useUpdateReady } from './update';
 
 type Kind = { type: 'mix'; n: number } | { type: 'topic'; topic: TopicId } | { type: 'mistakes' };
 type Screen = 'home' | 'round' | 'result' | 'credits';
@@ -27,6 +28,12 @@ export function App() {
     return s;
   });
   const [newRecord, setNewRecord] = useState(false);
+
+  // Apply a downloaded app update only on the home screen, never mid-round
+  const updateReady = useUpdateReady();
+  useEffect(() => {
+    if (updateReady && screen === 'home') applyUpdate();
+  }, [updateReady, screen]);
 
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
