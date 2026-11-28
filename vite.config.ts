@@ -18,7 +18,7 @@ export default defineConfig({
       strategies: 'generateSW',
       includeAssets: ['icons/*.png', 'icons/*.svg'],
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,webp,png}'],
+        globPatterns: ['**/*.{js,css,html,svg,webp,png,woff2}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
       },
       manifest: {

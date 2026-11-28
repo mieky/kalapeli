@@ -241,3 +241,12 @@ html, body { overflow-x: clip; max-width: 100%; }
 .feedback.is-bad { border-left-color: var(--bad); }
 .big-score { color: var(--gold); }
 .result-card { border-top: 6px solid var(--gold-bright); }
+
+/* Display face: Bricolage Grotesque for headings, prompts and big buttons; body stays system UI. */
+:root { --display: "Bricolage Grotesque Variable", system-ui, -apple-system, sans-serif; }
+h1, h2, .prompt, .chapter-title, .btn-big, .big-score, .perfect-title, .topic-title, .feedback h2 { font-family: var(--display); }
+h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.01em; }
+.prompt { font-weight: 700; letter-spacing: -0.005em; }
+.btn-big { font-weight: 700; }
+.topic-title { font-size: 1.08rem; font-weight: 650; }
+.big-score { font-weight: 800; }
